@@ -27,6 +27,9 @@ try:
   assert second.locator('#region option').count()==6
   second.locator('#flat').click(); assert second.evaluate('WorldscopeTwin.state.mode')=='atlas'
   second.locator('#three').click(); assert second.evaluate('WorldscopeTwin.state.mode')=='3d'
+  if (root/'worldscope-earth-asset.js').exists() and 'worldscope-v30-magic.css' in (root/'index.html').read_text():
+   second.locator('#detail').click(); assert second.evaluate('WorldscopeTwin.state.detailActive') is True
+   second.locator('#detail').click(); assert second.evaluate('WorldscopeTwin.state.detailActive') is False
   # Simulate a missing dataset; the old map must not offer a dead link.
   missing=browser.new_page()
   missing.route('**/*',lambda r:r.fulfill(status=404,body='missing') if r.request.url.endswith('/architecture/scenes/manifest.json') else r.continue_() if r.request.url.startswith(url) else r.abort())
