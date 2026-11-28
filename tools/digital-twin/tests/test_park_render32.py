@@ -31,12 +31,14 @@ try:
    page.wait_for_function("WorldscopeParkRender32.state.loaded==='Magic Kingdom' && WorldscopeParkRender32.state.modelNames.includes('Cinderella Castle')",timeout=45000)
    assert page.evaluate("WorldscopeParkRender32.state.audit.after.volumePairs===0 && WorldscopeParkRender32.state.audit.after.coplanarRoofPairs===0")
    assert page.evaluate("WorldscopeParkRender32.state.modelNames.some(n=>n.includes('Main Street'))")
+   assert page.evaluate("WorldscopeParkRender32.state.audit.landmarkOverrides.filter(x=>x.action.includes('duplicate castle core')).length===15")
    page.wait_for_timeout(700);page.locator('#mapcanvas').screenshot(path=str(out/f'magic-kingdom-{width}.png'),timeout=20000)
    page.evaluate("WorldscopeParkRender32.focusLandmark('castle')");page.wait_for_timeout(1000);page.locator('#mapcanvas').screenshot(path=str(out/f'castle-{width}.png'),timeout=20000)
    for bearing in [0,90,180,270]:
     page.evaluate('(b)=>map.jumpTo({bearing:b,pitch:55})',bearing);page.wait_for_timeout(350);page.locator('#mapcanvas').screenshot(path=str(out/f'castle-{width}-{bearing}.png'),timeout=20000)
    page.evaluate("WorldscopeParkRender32.focusLandmark('earth')");page.wait_for_function("WorldscopeParkRender32.state.loaded==='EPCOT' && WorldscopeParkRender32.state.audit.after.volumePairs===0",timeout=45000)
-   page.wait_for_timeout(1000);page.locator('#mapcanvas').screenshot(path=str(out/f'earth-{width}.png'),timeout=20000)
+   page.wait_for_timeout(1000);assert page.evaluate("map.getZoom()<18 && document.getElementById('mapstatus').textContent.includes('Spaceship Earth')")
+   page.locator('#mapcanvas').screenshot(path=str(out/f'earth-{width}.png'),timeout=20000)
    # Reproduce user workflow: switch parks using the expanded map's own selector and pan during delayed fetch.
    page.evaluate("WorldscopeExplore.enter()");page.wait_for_timeout(350)
    page.evaluate("WorldscopeParkRender32.focusLandmark('earth')");page.wait_for_function("WorldscopeParkRender32.state.loaded==='EPCOT' && WorldscopeParkRender32.state.layerPresent",timeout=45000)

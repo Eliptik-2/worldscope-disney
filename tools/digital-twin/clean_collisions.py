@@ -20,20 +20,26 @@ def footprint(a):
 def col(a,roof):
  z=a[:,2];sel=a[np.abs(z-z.max())<.02,3:6] if roof else a[z<z.max()-.02,3:6]
  return np.mean(sel if len(sel) else a[:,3:6],axis=0).tolist()
-def mesh(g,base,h,roof,wall):
+def mesh(g,base,h,roof,wall,turret=False):
  out=[]
  def tri(t,c):
   for x,y,z in t:out.extend((x,y,z,*c))
  for p in polys(g):
-  for t in polys(constrained_delaunay_triangles(p)):
-   tri([(x,y,h) for x,y in list(t.exterior.coords)[:3]],roof)
-  if h-base>.05:
+  # Decorative tower roof is illustrative, not a survey: preserve the footprint and source top height.
+  eave=base+(h-base)*.72 if turret and not p.interiors and p.equals(p.convex_hull) else h
+  if eave<h:
+   c=p.centroid;rim=list(p.exterior.coords)
+   for a,b in zip(rim,rim[1:]):tri([(*a,eave),(*b,eave),(c.x,c.y,h)],[.20,.36,.65])
+  else:
+   for t in polys(constrained_delaunay_triangles(p)):
+    tri([(x,y,h) for x,y in list(t.exterior.coords)[:3]],roof)
+  if eave-base>.05:
    for ring in [p.exterior,*p.interiors]:
     for a,b in zip(ring.coords,list(ring.coords)[1:]):
      dx=b[0]-a[0];dy=b[1]-a[1];l=math.hypot(dx,dy)
      if l<1e-6:continue
      c=[max(0,min(1,v*(.78+.22*abs((dy*.65-dx*.76)/l)))) for v in wall]
-     tri([(*a,base),(*b,base),(*b,h)],c);tri([(*a,base),(*b,h),(*a,h)],c)
+     tri([(*a,base),(*b,base),(*b,eave)],c);tri([(*a,base),(*b,eave),(*a,eave)],c)
  return out
 def audit(geoms,ranges):
  t=STRtree(geoms);volume=roof=0
@@ -50,12 +56,16 @@ def clean(d,models):
  v=np.frombuffer(base64.b64decode(d['vertices']),dtype='<f4').reshape(-1,6);rows=[];overrides=[]
  earth=any(m['id']=='earth' for m in models)
  skip={'08c08bed-6d9d-418a-9484-e22c7b5a8614','8ca660c2-a136-4cc4-a211-eb4eb967474e','4e9fd984-4c07-4e28-bfac-fa208332ed88'} if earth else set()
- caps={'3246a0b2-a156-4a6e-82e5-daca3dbe2da8':6.0,'0218b937-c46b-4818-ba52-978a8ca67962':6.0,'49d483fb-c099-42a3-9e65-893a7b8bfe21':9.0} if earth else {}
+ caps={'3246a0b2-a156-4a6e-82e5-daca3dbe2da8':6.0,'0218b937-c46b-4818-ba52-978a8ca67962':6.0,'49d483fb-c099-42a3-9e65-893a7b8bfe21':5.5} if earth else {}
+ castle=any(m['id']=='castle' for m in models)
+ castle_core=set(["b610ab10-abf4-3ccb-83c5-03750c159237","6e68d410-e43d-33e4-b7e4-eb2ca518632b","49ab2af0-b1e6-396e-9c4c-5c58f0c33653","5030f189-d357-3c42-b47c-74d3ea7583f3","9e629d0f-0325-3f4f-a27b-f72e7d4fc869","36421e9b-c09f-3589-8c7d-9d8891e691ab","6cd1985d-2226-3471-a639-bbd5a898061c","2852c350-3375-34e5-9551-4f910b41c79a","b05cd4d7-1134-3359-89c8-09e36dad0a2c","a40f8873-9259-329b-957c-5cfa3d2bcb0d","41ac50a6-0f9c-3699-8b9c-90b6d48eafbc","4f10d6d3-753d-385b-806e-5de7abd4c37d","82e53236-9467-3dca-bb16-40e33a4206cc","bb06b20a-3066-31d7-bd00-13449ec34f37","accfc748-2395-338d-adc8-93c35123ebc9"]) if castle else set()
+ castle_turrets=set(["c8030273-b9da-4e59-a55d-e9351ff34ae9","966cea2f-75f6-4417-8f4f-f306e89ab060","edb257cd-13b0-4c6a-b57a-32d2c28ece0d","5f35eb6c-fab0-46bc-ae04-203ec90f95bf"]) if castle else set()
+ skip.update(castle_core)
  for f in d['features']:
   a=v[f['start']:f['start']+f['count']];g=footprint(a)
   if g.is_empty:continue
   lo,hi=map(float,(a[:,2].min(),a[:,2].max()))
-  if f['id'] in skip:overrides.append({'id':f['id'],'name':f.get('name'),'action':'omit duplicate Spaceship Earth mass','originalHeight':f.get('height')});continue
+  if f['id'] in skip:overrides.append({'id':f['id'],'name':f.get('name'),'action':'omit duplicate castle core mass' if f['id'] in castle_core else 'omit duplicate Spaceship Earth mass','originalHeight':f.get('height')});continue
   if f['id'] in caps and hi>caps[f['id']]:
    original=hi;hi=caps[f['id']];lo=min(lo,hi-.1);f={**f,'height':hi,'visualHeightOverride':True};overrides.append({'id':f['id'],'name':f.get('name'),'action':'illustrative height cap; source height not verified','originalHeight':original,'renderHeight':hi})
   if f.get('mode')=='source-gable':raise ValueError('Gabled source requires dedicated roof clipping; refusing to flatten')
@@ -80,7 +90,9 @@ def clean(d,models):
   g=unary_union(polys(g))
   if g.is_empty or g.area<.01:removed+=1;continue
   if orig-g.area>.01:clipped+=1
-  start=len(verts)//6;buf=mesh(g,lo,hi,roof,wall)
+  turret=f['id'] in castle_turrets
+  start=len(verts)//6;buf=mesh(g,lo,hi,roof,wall,turret)
+  if turret:overrides.append({'id':f['id'],'name':f.get('name'),'action':'illustrative blue conical roof on mapped decorative tower; source height retained','originalHeight':hi})
   if not buf:removed+=1;continue
   verts.extend(buf);c=g.representative_point()
   out.append({**f,'start':start,'count':len(buf)//6,'center':[c.x,c.y,hi]});counts[f['mode']]=counts.get(f['mode'],0)+1
@@ -88,6 +100,7 @@ def clean(d,models):
  after=audit(geoms,ranges)
  assert after=={'volumePairs':0,'coplanarRoofPairs':0},after
  assert all(g.intersection(mask).area<.01 for g in geoms)
+ assert not castle_core.intersection(f['id'] for f in out), 'duplicate castle core leaked into scene'
  report={'before':before,'after':after,'maskedFeatures':masked,'clippedFeatures':clipped,'removedFeatures':removed,'acceptedModels':len(accepted),'rejectedModels':rejected,'landmarkOverrides':overrides}
  result={**d,'features':out,'counts':counts,'vertexCount':len(verts)//6,'vertices':base64.b64encode(np.asarray(verts,dtype='<f4').tobytes()).decode(),'collisionCleaned':True,'allowedModels':[m['id'] for m,g in accepted],'audit':report}
  return result
