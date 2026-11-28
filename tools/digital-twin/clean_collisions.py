@@ -1,0 +1,94 @@
+"""Remove intersecting source masses while retaining the highest visible roof per point.
+Uses original source scene geometry; writes separate preview-only render scenes. Original research scenes remain unmodified.
+Models take precedence over source mass only inside their actual convex projected silhouette.
+"""
+import pathlib,sys,json,base64,math,struct
+import numpy as np
+from shapely import constrained_delaunay_triangles,make_valid
+from shapely.geometry import Polygon,MultiPoint,GeometryCollection
+from shapely.ops import unary_union
+from shapely.strtree import STRtree
+def polys(g):
+ if isinstance(g,Polygon): return [g] if g.area>1e-6 else []
+ return [p for x in getattr(g,'geoms',[]) for p in polys(x)]
+def footprint(a):
+ p=[]
+ for tri in a.reshape(-1,3,6):
+  g=Polygon(tri[:,:2])
+  if g.area>1e-5:p.append(g)
+ return make_valid(unary_union(p)) if p else GeometryCollection()
+def col(a,roof):
+ z=a[:,2];sel=a[np.abs(z-z.max())<.02,3:6] if roof else a[z<z.max()-.02,3:6]
+ return np.mean(sel if len(sel) else a[:,3:6],axis=0).tolist()
+def mesh(g,base,h,roof,wall):
+ out=[]
+ def tri(t,c):
+  for x,y,z in t:out.extend((x,y,z,*c))
+ for p in polys(g):
+  for t in polys(constrained_delaunay_triangles(p)):
+   tri([(x,y,h) for x,y in list(t.exterior.coords)[:3]],roof)
+  if h-base>.05:
+   for ring in [p.exterior,*p.interiors]:
+    for a,b in zip(ring.coords,list(ring.coords)[1:]):
+     dx=b[0]-a[0];dy=b[1]-a[1];l=math.hypot(dx,dy)
+     if l<1e-6:continue
+     c=[max(0,min(1,v*(.78+.22*abs((dy*.65-dx*.76)/l)))) for v in wall]
+     tri([(*a,base),(*b,base),(*b,h)],c);tri([(*a,base),(*b,h),(*a,h)],c)
+ return out
+def audit(geoms,ranges):
+ t=STRtree(geoms);volume=roof=0
+ for i,g in enumerate(geoms):
+  for j in t.query(g,predicate='intersects'):
+   if j<=i:continue
+   a=g.intersection(geoms[j]).area
+   if a<.25:continue
+   lo,hi=ranges[i];lo2,hi2=ranges[j]
+   if min(hi,hi2)-max(lo,lo2)>.1 and a/min(g.area,geoms[j].area)>=.1:volume+=1
+   if abs(hi-hi2)<.08:roof+=1
+ return {'volumePairs':volume,'coplanarRoofPairs':roof}
+def clean(d,models):
+ v=np.frombuffer(base64.b64decode(d['vertices']),dtype='<f4').reshape(-1,6);rows=[]
+ for f in d['features']:
+  a=v[f['start']:f['start']+f['count']];g=footprint(a)
+  if g.is_empty:continue
+  lo,hi=map(float,(a[:,2].min(),a[:,2].max()))
+  if f.get('mode')=='source-gable':raise ValueError('Gabled source requires dedicated roof clipping; refusing to flatten')
+  rows.append((f,g,lo,hi,col(a,True),col(a,False)))
+ before=audit([r[1] for r in rows],[(r[2],r[3]) for r in rows])
+ # Prioritize named landmark assets in original order; preserve source geometry for rejected competing models.
+ accepted=[];rejected=[]
+ for m in models:
+  hull=MultiPoint(m['points']).convex_hull
+  if hull.is_empty or hull.area<.1:continue
+  collisions=[n['name'] for n,g in accepted if hull.intersection(g).area>.25]
+  if collisions:rejected.append({'name':m['name'],'conflictsWith':collisions});continue
+  accepted.append((m,hull))
+ mask=unary_union([g for _,g in accepted]).buffer(.08) if accepted else GeometryCollection()
+ # Partition roof footprints in descending top height. This eliminates shared coplanar roof areas and overlapping solid masses.
+ rows.sort(key=lambda r:(-r[3],-int(bool(r[0].get('name'))),-r[1].area,r[0]['id']))
+ occupied=GeometryCollection();out=[];verts=[];counts={};geoms=[];ranges=[];masked=clipped=removed=0
+ for f,g,lo,hi,roof,wall in rows:
+  orig=g.area
+  if not mask.is_empty and g.intersection(mask).area>.01:masked+=1;g=make_valid(g.difference(mask))
+  if not occupied.is_empty and not g.is_empty and g.intersection(occupied).area>1e-6:g=make_valid(g.difference(occupied))
+  g=unary_union(polys(g))
+  if g.is_empty or g.area<.01:removed+=1;continue
+  if orig-g.area>.01:clipped+=1
+  start=len(verts)//6;buf=mesh(g,lo,hi,roof,wall)
+  if not buf:removed+=1;continue
+  verts.extend(buf);c=g.representative_point()
+  out.append({**f,'start':start,'count':len(buf)//6,'center':[c.x,c.y,hi]});counts[f['mode']]=counts.get(f['mode'],0)+1
+  occupied=unary_union([occupied,g]);geoms.append(g);ranges.append((lo,hi))
+ after=audit(geoms,ranges)
+ assert after=={'volumePairs':0,'coplanarRoofPairs':0},after
+ assert all(g.intersection(mask).area<.01 for g in geoms)
+ report={'before':before,'after':after,'maskedFeatures':masked,'clippedFeatures':clipped,'removedFeatures':removed,'acceptedModels':len(accepted),'rejectedModels':rejected}
+ result={**d,'features':out,'counts':counts,'vertexCount':len(verts)//6,'vertices':base64.b64encode(np.asarray(verts,dtype='<f4').tobytes()).decode(),'collisionCleaned':True,'allowedModels':[m['id'] for m,g in accepted],'audit':report}
+ return result
+def main():
+ root=pathlib.Path(sys.argv[1]);models=json.loads(pathlib.Path(sys.argv[2]).read_text());out=root/'render-scenes';out.mkdir(exist_ok=True)
+ report={}
+ for park,ms in models.items():
+  src=json.loads((root/'architecture/scenes'/f'{park}.json').read_text());d=clean(src,ms);report[park]=d['audit'];(out/f'{park}.json').write_text(json.dumps(d,separators=(',',':')));print(park,json.dumps(d['audit']),flush=True)
+ (out/'collision-report.json').write_text(json.dumps(report,indent=2))
+if __name__=='__main__':main()

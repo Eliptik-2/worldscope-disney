@@ -18,7 +18,8 @@ try:
    page.wait_for_function("WorldscopeParkRender32.state.loaded==='EPCOT' && WorldscopeParkRender32.state.frames>0",timeout=60000)
    assert page.evaluate("Object.values(map.getStyle().sources).every(s=>s.type!=='raster')")
    assert page.evaluate("WorldscopeParkRender32.state.modelNames.includes('Spaceship Earth')")
-   assert page.evaluate("WorldscopeParkRender32.state.buildings>300")
+   assert page.evaluate("WorldscopeParkRender32.state.buildings>200")
+   assert page.evaluate("WorldscopeParkRender32.state.audit.after.volumePairs===0 && WorldscopeParkRender32.state.audit.after.coplanarRoofPairs===0")
    assert page.locator('#ws23-map3d').get_attribute('aria-pressed')=='true'
    page.wait_for_timeout(600);page.locator('#mapcanvas').screenshot(path=str(out/f'epcot-{width}.png'),timeout=20000)
    page.evaluate("""()=>{const id='worldscope-route-line';if(!map.getSource('ws32-qa-route'))map.addSource('ws32-qa-route',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[[-81.5494,28.37529],[-81.5495,28.3748]]}}});if(!map.getLayer(id))map.addLayer({id,type:'line',source:'ws32-qa-route',paint:{'line-color':'#d32772','line-width':5}})}""")
@@ -27,9 +28,14 @@ try:
    assert page.evaluate("map.getStyle().layers.findIndex(l=>l.id==='worldscope-route-line')>map.getStyle().layers.findIndex(l=>l.id==='worldscope-v32-scene')")
    page.evaluate("""()=>{const e=document.getElementById('mappark');e.value='Magic Kingdom';e.dispatchEvent(new Event('change'))}""")
    page.wait_for_function("WorldscopeParkRender32.state.loaded==='Magic Kingdom' && WorldscopeParkRender32.state.modelNames.includes('Cinderella Castle')",timeout=45000)
+   assert page.evaluate("WorldscopeParkRender32.state.audit.after.volumePairs===0 && WorldscopeParkRender32.state.audit.after.coplanarRoofPairs===0")
    assert page.evaluate("WorldscopeParkRender32.state.modelNames.some(n=>n.includes('Main Street'))")
    page.wait_for_timeout(700);page.locator('#mapcanvas').screenshot(path=str(out/f'magic-kingdom-{width}.png'),timeout=20000)
    page.evaluate("WorldscopeParkRender32.focusLandmark('castle')");page.wait_for_timeout(1000);page.locator('#mapcanvas').screenshot(path=str(out/f'castle-{width}.png'),timeout=20000)
+   for bearing in [0,90,180,270]:
+    page.evaluate('(b)=>map.jumpTo({bearing:b,pitch:55})',bearing);page.wait_for_timeout(350);page.locator('#mapcanvas').screenshot(path=str(out/f'castle-{width}-{bearing}.png'),timeout=20000)
+   page.evaluate("WorldscopeParkRender32.focusLandmark('earth')");page.wait_for_function("WorldscopeParkRender32.state.loaded==='EPCOT' && WorldscopeParkRender32.state.audit.after.volumePairs===0",timeout=45000)
+   page.wait_for_timeout(1000);page.locator('#mapcanvas').screenshot(path=str(out/f'earth-{width}.png'),timeout=20000)
    assert not any('Aerials2026' in u or 'USGSImageryOnly' in u or 'World_Imagery' in u for u in requests),requests
    print('PASS',width,height,page.evaluate('WorldscopeParkRender32.state'),'page errors:',errors,flush=True);assert not errors,errors;page.close()
   browser.close()

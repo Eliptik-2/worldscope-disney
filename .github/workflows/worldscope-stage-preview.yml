@@ -1,4 +1,4 @@
-name: Validate and stage Worldscope rendered park v3.2
+name: Validate and stage Worldscope collision correction v3.3
 on:
   push:
     branches: [development]
@@ -35,13 +35,19 @@ jobs:
           git worktree add --detach /tmp/worldscope-stage origin/main
           p=/tmp/worldscope-stage/preview
           for f in index.html worldscope-v19.js worldscope-v23-ui.js worldscope-v23-models.js worldscope-v27-view.js worldscope-v30-magic.js worldscope-v32-style.js worldscope-v32-render.js worldscope-v32-park.css worldscope-v17.js; do cp "$f" "$p/$f"; done
-          cp docs/QA_v3.2.md "$p/MAP_SOURCES.md"
+          cp docs/QA_v3.3.md "$p/MAP_SOURCES.md"
           test -s "$p/architecture/scenes/epcot.json"
           test -s "$p/worldscope-earth-asset.js"
       - name: Install browser tools
         run: |
-          python -m pip install playwright pillow
+          python -m pip install playwright pillow numpy 'shapely>=2.1'
           python -m playwright install --with-deps chromium
+      - name: Audit and partition all six geographic scenes
+        run: |
+          node tools/digital-twin/export_model_masks.cjs /tmp/worldscope-stage/preview /tmp/worldscope-masks.json
+          python tools/digital-twin/clean_collisions.py /tmp/worldscope-stage/preview /tmp/worldscope-masks.json
+          mkdir -p park-visual-review
+          cp /tmp/worldscope-stage/preview/render-scenes/collision-report.json park-visual-review/
       - name: Test packaged browser integration
         run: python tools/digital-twin/tests/test_integration.py /tmp/worldscope-stage/preview
       - name: Render integrated park and verify routes in both modes
@@ -59,5 +65,5 @@ jobs:
           git diff --cached --name-only | python -c "import sys; p=sys.stdin.read().splitlines(); assert p and all(x.startswith('preview/') for x in p)"
           git config user.name 'worldscope-preview-bot'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Stage validated Worldscope v3.2 integrated rendered park'
-          git push origin HEAD:refs/heads/preview-v32
+          git commit -m 'Stage validated Worldscope v3.3 collision-corrected rendered park'
+          git push origin HEAD:refs/heads/preview-v33
