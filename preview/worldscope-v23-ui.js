@@ -19,38 +19,30 @@
   const status=$('ws23-lookup-status');if(status)status.textContent=count?'Restored '+count+' personal map pin'+(count===1?'':'s')+' on this device. Entrances not verified.':'Select any unmapped location, then use Place marker.';
   if(window.WorldscopeV22?.refreshPins)window.WorldscopeV22.refreshPins();
  }
- let visualMode='aerial';
+ let visualMode='park3d';
  function setVisual(mode){
-  if(!['aerial','atlas','tilt','buildings','usgs'].includes(mode))return;
+  if(mode==='buildings'||mode==='tilt')mode='park3d';
+  if(!['atlas','park3d'].includes(mode))return false;
   visualMode=mode;
-  window.WorldscopeCleanView27?.resetLandmarks();
-  window.WorldscopeRideAtlas25?.toggle(false);
-  window.WorldscopeV22?.toggle(false);
-  document.body.classList.toggle('ws23-three-d',mode==='buildings');
-  document.body.classList.toggle('ws31-photo',mode==='aerial'||mode==='tilt'||mode==='usgs');
-  const tilted=mode==='tilt'||mode==='buildings';
-  if(typeof pitch3d!=='undefined')pitch3d=tilted;
-  if(typeof map!=='undefined'&&map){
-   const base=mode==='atlas'||mode==='buildings'?'color':mode==='usgs'?'satellite':'hd';
-   if(window.WorldscopeV19?.scene!==base)window.WorldscopeV19?.changeMode(base);
-   try{map.easeTo({pitch:tilted?48:0,bearing:0,duration:350})}catch{}
-  }
-  window.WorldscopeArchitecture26?.sync();
-  for(const [id,m] of [['ws23-map2d','atlas'],['ws23-map3d','tilt'],['ws31-aerial','aerial'],['ws31-buildings','buildings'],['ws31-usgs','usgs']]){const b=$(id);if(b)b.setAttribute('aria-pressed',String(mode===m))}
-  const text=$('ws23-map-desc');if(text)text.textContent=mode==='aerial'?'2026 county aerial photography · not live':mode==='tilt'?'Tilted aerial photo · not a photogrammetric 3D model':mode==='atlas'?'Full-color park map · mapped paths and water':mode==='usgs'?'USGS reference aerial photography':'Mapped building heights · simplified 3D study';
-  window.WorldscopeParkVisual31?.refresh();
+  document.body.classList.toggle('ws23-three-d',mode==='park3d');
+  document.body.classList.remove('ws31-photo');
+  if(typeof pitch3d!=='undefined')pitch3d=mode==='park3d';
+  if(typeof mapMode!=='undefined')mapMode='color';
+  if(typeof map!=='undefined'&&map)try{map.easeTo({pitch:mode==='park3d'?52:0,duration:350})}catch{}
+  for(const [id,m] of [['ws23-map2d','atlas'],['ws23-map3d','park3d']]){const b=$(id);if(b)b.setAttribute('aria-pressed',String(mode===m))}
+  const text=$('ws23-map-desc');if(text)text.textContent=mode==='park3d'?'Rendered landscape · integrated buildings & landmarks':'Flat illustrated park map · same routes and places';
+  window.WorldscopeParkRender32?.sync();return true;
  }
- function setMapView(three){setVisual(three?'tilt':'atlas')}
+ function setMapView(three){return setVisual(three?'park3d':'atlas')}
  function initView(){
   const wrap=document.querySelector('#map .mapwrap');if(!wrap||$('ws23-map-style'))return;
   const box=document.createElement('div');box.id='ws23-map-style';box.className='ws23-map-style';
-  for(const [id,label,mode] of [['ws31-aerial','Aerial','aerial'],['ws23-map2d','Park map','atlas'],['ws23-map3d','Tilted view','tilt']]){
+  for(const [id,label,mode] of [['ws23-map3d','3D Park','park3d'],['ws23-map2d','Park Map','atlas']]){
    const b=document.createElement('button');b.type='button';b.id=id;b.textContent=label;b.addEventListener('click',()=>setVisual(mode));box.append(b)
   }
   const desc=document.createElement('small');desc.id='ws23-map-desc';box.append(desc);wrap.append(box);
   const legacy=$('worldscope-v21-toggle');if(legacy)legacy.style.display='none';
-  document.body.classList.add('ws23-atlas');
-  setVisual('aerial');
+  document.body.classList.add('ws23-atlas');setVisual('park3d');
  }
  function addCloseDirections(){
   const panel=$('routepanel');if(!panel||$('ws23-directions-close'))return;
@@ -86,7 +78,7 @@
   if(typeof map==='undefined'||!map||map===mapAttached)return;
   mapAttached=map;map.on('click',onMapClick);
  }
- const init=window.initMap;if(typeof init==='function')window.initMap=function(){const before=typeof map!=='undefined'?map:null;init();attachMap();if(!before&&typeof map!=='undefined'&&map){setVisual(visualMode);window.WorldscopeParkVisual31?.focusPark(false)}};
+ const init=window.initMap;if(typeof init==='function')window.initMap=function(){const before=typeof map!=='undefined'?map:null;init();attachMap();if(!before&&typeof map!=='undefined'&&map){setVisual(visualMode);window.WorldscopeParkRender32?.focusPark(false)}};
  function addPinUi(){
   const panel=$('routepanel');if(!panel||$('ws23-place-marker'))return;
   const group=document.createElement('section');group.id='ws23-places';group.className='ws23-places';
