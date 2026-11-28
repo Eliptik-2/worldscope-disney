@@ -402,7 +402,7 @@ function toggle(on){
  if(!active){if(typeof map!=='undefined'&&map?.getLayer('worldscope-v21-mesh'))try{map.removeLayer('worldscope-v21-mesh')}catch{};showStatus('Aerial navigation mode · smaller labels and quick map movement')}
  else{ensure3D();if(typeof map!=='undefined'&&map){try{map.easeTo({pitch:57,bearing:-18,duration:600})}catch{}}}
 }
-function fly(id){const l=landmarkCatalog.find(v=>v.id===id);if(!l)return;
+function fly(id){if(window.WorldscopeParkRender32)return window.WorldscopeParkRender32.focusLandmark(id);const l=landmarkCatalog.find(v=>v.id===id);if(!l)return;
  if(typeof go==='function')go('map');if(!active)toggle(true);
  if(typeof map!=='undefined'&&map)map.flyTo({center:[l.lon,l.lat],zoom:18.2,pitch:57,bearing:-20,duration:850});
 }

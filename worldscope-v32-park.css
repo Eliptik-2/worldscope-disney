@@ -1,0 +1,21 @@
+/* v3.1: map-first layout. Existing v3.0 theme remains unchanged. */
+body #mapcanvas .maplibregl-canvas{filter:none!important}
+#map .mapwrap{height:min(74vh,780px);min-height:480px;background:#1c3443;border-color:#77718b;border-radius:20px}
+#map #ws23-map-style{max-width:calc(100% - 85px);background:#181e3deb;border-color:#bba277;padding:6px;gap:4px}
+#map #ws23-map-style button{min-height:40px;padding:7px 12px;border-radius:9px;font-size:12px;background:#29365a;border-color:#7383a4;white-space:nowrap}
+#map #ws23-map-style button[aria-pressed=true]{background:#ffe0a3;color:#211d35;border-color:#ffe0a3}
+#map #ws23-map-desc{font-size:10px;color:#d5dded}
+#ws27-options{top:79px;left:10px;max-width:min(250px,calc(100% - 95px));z-index:12}
+#ws27-options button{width:100%;margin:4px 0}
+#ws32-fit,#ws32-labels{padding:8px 11px;min-height:40px;background:#243254;color:#fff3db;border:1px solid #78829f;border-radius:9px;font-weight:650}
+#map .mapbadge{font-size:10px;max-width:75%;background:#111d32d9;pointer-events:none}
+#map .mode-credit{max-width:72%;font-size:9px}
+#map .note{padding:10px 14px;font-size:12px}
+#map .ws30-quick{margin:5px 0 10px}
+#map .ws30-quick button,#map .ws30-quick a{min-height:36px;padding:7px 10px;font-size:11px}
+#map .maplibregl-ctrl-attrib{font-size:10px;color:#1a2437;max-width:85vw}
+body.worldscope-immersive #map .mapwrap{height:100%!important;min-height:0;border-radius:0}
+body.worldscope-immersive #ws27-options{top:calc(env(safe-area-inset-top,0px) + 155px)}
+@media(max-width:650px){#map .mapwrap{height:64vh;min-height:390px}#map #ws23-map-style{max-width:calc(100% - 80px);padding:4px;gap:3px}#map #ws23-map-style button{min-height:36px;padding:6px 8px;font-size:11px}#ws27-options{top:58px}body.worldscope-immersive #ws27-options{top:calc(env(safe-area-inset-top,0px) + 130px)}}
+
+#map .mapwrap{background:#dce9c7;min-height:460px}#ws32-scene-status{display:block;color:#d6deed;font-size:10px;padding:7px;line-height:1.45}#map .mode-credit{display:none!important}@media(max-width:650px){#map .mapwrap{min-height:390px}}
