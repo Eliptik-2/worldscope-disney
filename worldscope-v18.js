@@ -179,9 +179,9 @@ async function renderTransfer(start,dest,plan){
  if(!alight){
   trip.kind='transfer';trip.points=[
    point('BoardWalk resort bus stop',BOARDWALK,BOARDWALK.description,'🚌'),
-   point(dest.park+' transportation area',typeof COORD==='object'?{lon:COORD[dest.park]?.[0],lat:COORD[dest.park]?.[1]}:null,'Approximate park center; correct bus unloading bay not yet mapped.','🚌'),
+   point(dest.park+' transportation area',null,'Bus unloading bay not individually mapped; follow Disney signage.','🚌'),
    point(dest.name,end,'Attraction reference point; guest entrance unverified.','🎯')];
-  trip.message='Transit stop locations at this park are not individually verified yet; schematic only.';
+  trip.message='Transit stops at this park are not individually mapped; no invented route or bus-stop pin is shown.';
   drawPins();itineraryCard();mapBounds();return;
  }
  trip.kind='bus';

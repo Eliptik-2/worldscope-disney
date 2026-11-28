@@ -1,4 +1,4 @@
-name: Validate and stage Worldscope navigation v3.5 (corrected route test)
+name: Validate and stage Worldscope navigation v3.5 release candidate
 on:
   push:
     branches: [development]
@@ -42,13 +42,16 @@ jobs:
           test -s "$p/worldscope-earth-asset.js"
       - name: Install browser tools
         run: |
-          python -m pip install playwright pillow numpy 'shapely>=2.1' mapbox-vector-tile
+          python -m pip install playwright pillow numpy 'shapely>=2.1' mapbox-vector-tile overturemaps
           python -m playwright install --with-deps chromium
       - name: Acquire named locations and connected walking graph
         run: |
+          timeout 120s overturemaps download --bbox=-81.608,28.344,-81.508,28.433 -f geojson --type=place -o /tmp/worldscope-places.geojson || echo 'Open Places supplement unavailable; use OSM and local source scenes'
           python tools/digital-twin/enrich_navigation.py /tmp/worldscope-stage/preview tools/digital-twin/navigation-aliases.json
           mkdir -p park-visual-review
           cp /tmp/worldscope-stage/preview/navigation-audit.json park-visual-review/
+          cp /tmp/worldscope-stage/preview/data.json park-visual-review/enriched-directory.json
+          cp /tmp/worldscope-stage/preview/walk-graph.json park-visual-review/
       - name: Test packaged browser integration
         run: python tools/digital-twin/tests/test_integration.py /tmp/worldscope-stage/preview
       - name: Audit full directory and browser route behavior

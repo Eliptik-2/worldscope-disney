@@ -7,7 +7,7 @@ import mapbox_vector_tile
 from shapely.geometry import shape,Point
 root=pathlib.Path(sys.argv[1]);config=json.loads(pathlib.Path(sys.argv[2]).read_text())
 data=json.loads((root/'data.json').read_text());byid={x['id']:x for x in data}
-bounds={'Magic Kingdom':[-81.592,28.412,-81.573,28.427],'EPCOT':[-81.558,28.368,-81.542,28.381],'Hollywood Studios':[-81.569,28.350,-81.552,28.365],'Animal Kingdom':[-81.602,28.346,-81.581,28.365],'Disney Springs':[-81.534,28.366,-81.512,28.379],'BoardWalk':[-81.562,28.363,-81.549,28.370]}
+bounds={'Magic Kingdom':[-81.592,28.412,-81.573,28.427],'EPCOT':[-81.558,28.3658,-81.542,28.381],'Hollywood Studios':[-81.569,28.350,-81.552,28.365],'Animal Kingdom':[-81.602,28.346,-81.581,28.365],'Disney Springs':[-81.534,28.366,-81.512,28.379],'BoardWalk':[-81.562,28.363,-81.549,28.370]}
 def get(url,body=None,timeout=35):
  req=urllib.request.Request(url,data=body,headers={'User-Agent':'Worldscope navigation audit (github.com/Eliptik-2/worldscope-disney)','Accept':'application/json, application/x-protobuf, */*'})
  with urllib.request.urlopen(req,timeout=timeout) as r:return r.read(40_000_000)
@@ -41,7 +41,7 @@ if osm:
   url='https://www.openstreetmap.org/'+el['type']+'/'+str(el['id'])
   for k in ['name','name:en','alt_name','official_name','short_name']:
    if t.get(k):
-    for n in t[k].split(';'):add(n,center.get('lon'),center.get('lat'),url,'OSM named feature')
+    for n in t[k].split(';'):add(n,center.get('lon'),center.get('lat'),url,'OSM named '+('venue '+el['type'] if any(t.get(k) for k in ('shop','amenity','tourism','leisure','attraction')) else 'feature '+el['type']))
   if el.get('type')!='way' or not t.get('highway') or t.get('highway') not in ('footway','path','pedestrian','steps','living_street','residential','service','track'):continue
   if t.get('foot') in ('no','private','customers') or t.get('access') in ('private','no','customers','delivery') or t.get('service') in ('driveway','parking_aisle') or t.get('construction') or t.get('indoor')=='yes' or t.get('tunnel')=='yes':continue
   if t.get('highway') in ('service','track','residential') and t.get('foot') not in ('yes','designated','permissive') and t.get('sidewalk') not in ('yes','both','left','right'):continue
@@ -84,6 +84,20 @@ try:
    except Exception as e:errors.append('tile: '+str(e))
  sources.append('OpenFreeMap vector tiles')
 except Exception as e:errors.append('tile service: '+str(e))
+# Open, source-attributed Overture Places supplement; no proprietary map assets copied.
+places=pathlib.Path('/tmp/worldscope-places.geojson')
+if places.exists():
+ try:
+  raw=json.loads(places.read_text())
+  for feature in raw.get('features',[]):
+   p=feature.get('properties',{});geom=feature.get('geometry',{})
+   if geom.get('type')!='Point' or p.get('operating_status')=='permanently_closed':continue
+   xy=geom.get('coordinates',[]);names=p.get('names') or {}
+   if len(xy)<2:continue
+   n=names.get('primary') if isinstance(names,dict) else None
+   if n:add(n,xy[0],xy[1],'https://overturemaps.org/','Overture named place')
+  sources.append('Overture Maps Places (source attribution retained)')
+ except Exception as e:errors.append('Overture places: '+str(e))
 # Reuse source-reported named buildings and provenance from the existing Overture scenes.
 for p in (root/'architecture/scenes').glob('*.json'):
  if p.name=='manifest.json':continue
@@ -98,7 +112,7 @@ non=set(config['nonPlace']);aliases=config['aliases'];report={'total':len(data),
 for e in data:
  if e['id'] in non:
   e['navigationKind']='area';report['nonPoint'].append({'id':e['id'],'name':e['name'],'park':e['park']});continue
- if isinstance(e.get('lat'),(int,float)) and isinstance(e.get('lon'),(int,float)):
+ if isinstance(e.get('lat'),(int,float)) and isinstance(e.get('lon'),(int,float)) and e.get('geo_source'):
   e['navigationKind']='point';continue
  names=[e['name'],*aliases.get(str(e['id']),[])];names={norm(n) for n in names}
  b=bounds[e['park']]
@@ -106,10 +120,19 @@ for e in data:
  # Prefer a specific exact name; duplicate representations within 80m are treated as one place.
  exact=[c for c in matches if norm(c['name'])==norm(e['name'])]
  if exact:matches=exact
- matches.sort(key=lambda c:(0 if c['kind']=='OSM named feature' else 1 if 'poi' in c['kind'] else 2))
- if matches and all(dist((matches[0]['lon'],matches[0]['lat']),(m['lon'],m['lat']))<95 for m in matches):
-  m=matches[0];e.update(lat=round(m['lat'],7),lon=round(m['lon'],7),geo_source=m['source'],geo_precision=m['kind']+' — guest entrance unverified',navigationKind='point')
+ def rank(c):
+  k=c['kind'];return 0 if k=='OSM named venue node' else 1 if k=='OSM vector-tile poi' else 2 if k=='OSM named venue way' else 3 if k=='Overture named place' else 4 if k.startswith('OSM named') else 5
+ matches.sort(key=rank)
+ # Only accept one consistent cluster among the highest-specificity sources; no arbitrary first match.
+ top=[m for m in matches if rank(m)==rank(matches[0])] if matches else []
+ if top and all(dist((top[0]['lon'],top[0]['lat']),(m['lon'],m['lat']))<95 for m in top):
+  m=top[0];e.update(lat=round(m['lat'],7),lon=round(m['lon'],7),geo_source=m['source'],geo_precision=m['kind']+' — guest entrance unverified',navigationKind='point')
   report['matched'].append({'id':e['id'],'name':e['name'],'park':e['park'],'matchedName':m['name'],'source':m['source'],'kind':m['kind']})
+# Preserve legacy coordinates without claiming provenance we do not have.
+for e in data:
+ if not e.get('navigationKind') and isinstance(e.get('lat'),(int,float)) and isinstance(e.get('lon'),(int,float)):
+  e['navigationKind']='point';e['geo_precision']='Legacy directory coordinate — source and guest entrance unverified';e['locationConfidence']='legacy-unverified'
+  report.setdefault('legacyUnverified',[]).append({'id':e['id'],'name':e['name'],'park':e['park']})
 # Shared venue names within a park (bar/restaurant duplicates); no arbitrary nearby point.
 for e in data:
  if e.get('navigationKind') in ('point','area'):continue
@@ -129,5 +152,14 @@ report['mapped']=sum(e.get('navigationKind') in ('point','reference') for e in d
 used=sorted({n for pair in edges for n in pair});ix={n:i for i,n in enumerate(used)}
 graph={'version':1,'source':'OpenStreetMap contributors','nodes':[[round(v,7) for v in nodes[n]] for n in used],'edges':[[ix[a],ix[b]] for a,b in sorted(set(edges))]}
 report['graphNodes']=len(used);report['graphEdges']=len(graph['edges']);report['candidateCount']=len(candidates)
+# Useful review clues, not automatically applied. Source-derived names and coordinates only.
+import difflib
+for row in report['unresolved']:
+ e=byid[row['id']];b=bounds[e['park']];n=norm(e['name']);near=[]
+ for c in candidates:
+  if not inside(c['lon'],c['lat'],b):continue
+  score=difflib.SequenceMatcher(None,n,norm(c['name'])).ratio()
+  if score>=.62:near.append((score,c))
+ near.sort(key=lambda q:-q[0]);row['possibleMatches']=[{'score':round(s,3),**c} for s,c in near[:5]]
 (root/'data.json').write_text(json.dumps(data,ensure_ascii=False,indent=2));(root/'walk-graph.json').write_text(json.dumps(graph,separators=(',',':')));(root/'navigation-audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print(json.dumps({k:v for k,v in report.items() if k not in ('matched','unresolved','nonPoint')},indent=2),flush=True)

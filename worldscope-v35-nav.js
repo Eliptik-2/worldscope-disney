@@ -17,7 +17,7 @@ function syncTo(e){
  const ext=$('ws35-fallback');if(ext)ext.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.name+' '+e.park+' Walt Disney World Florida');
 }
 function showPanel(){if(window.WorldscopeExplore?.enter){if(!document.body.classList.contains('worldscope-immersive'))window.WorldscopeExplore.enter();window.WorldscopeExplore.toggleRight(true)}else $('routepanel')?.scrollIntoView({block:'start'})}
-function schedule(){clearTimeout(autoTimer);autoTimer=setTimeout(()=>{if(selectedPlace&&routeDestination&&travelMode()!=='gps')void plan()},180)}
+function schedule(){clearTimeout(autoTimer);autoTimer=setTimeout(()=>{if(selectedPlace&&routeDestination)void plan()},180)}
 function installSelection(e){syncTo(e);if(located(e)){settingDestination=true;try{showLocation(e,e.lon,e.lat,e.geo_precision||'Mapped feature')}finally{settingDestination=false}syncTo(e);return true}routeDestination=null;return false}
 function isSame(a,b){return String(a?.id??'')===String(b?.id??'')&&a?.name===b?.name}
 function matches(p,e){const b=boundsByPark[e.park];return b&&Number.isFinite(Number(p.lon))&&Number.isFinite(Number(p.lat))&&matchesPark(p,e.park)}
@@ -116,10 +116,10 @@ function refreshSelection(){if(selectedPlace)syncTo(selectedPlace)}
 window.directionsFor=id=>select(id,{open:true,auto:true});
 window.findEntry=id=>select(id,{open:false,auto:false});
 window.worldscopePickDestination=id=>select(id,{open:true,auto:true});
-window.setRouteDestination=function(e,lon,lat,source){nativeSet(e,lon,lat,source);if(e.id!=null){syncTo(e);if(lookup){} }else syncTo(e)};
+window.setRouteDestination=function(e,lon,lat,source){const internal=settingDestination;settingDestination=true;try{nativeSet(e,lon,lat,source)}finally{settingDestination=internal}syncTo(e);if(!internal&&selectedId)schedule()};
 window.planRoute=plan;
 window.routeStartChanged=function(){const resolving=!!lookup;cancel();nativeStart();writeStart();refreshSelection();$('routebutton').disabled=false;if(resolving&&selectedId){void select(selectedId,{open:true,auto:true});return}if(selectedPlace&&routeDestination){if(travelMode()==='gps')void plan();else schedule()}};
-window.clearRoute=function(full){if(settingDestination){nativeClear(full);return}cancel();nativeClear(full);$('routebutton').disabled=false;refreshSelection()};
+window.clearRoute=function(full){if(settingDestination){nativeClear(full);return}cancel();last=null;nativeClear(full);$('routebutton').disabled=false;refreshSelection();if(full&&selectedPlace)status('Route cleared. Destination stays selected; recalculate when ready.')};
 function ready(){
  const panel=$('routepanel');if(!panel||$('ws35-to'))return;
  const dest=$('routedestination');const box=document.createElement('div');box.className='ws35-selected';box.innerHTML='<small>DESTINATION</small><strong id="ws35-to">Choose a place</strong><small id="ws35-location">Tap Directions on any directory card.</small><div class="toolbar"><button class="tiny" type="button" id="ws35-retry">Retry location</button><a class="tiny" id="ws35-fallback" target="_blank" rel="noopener noreferrer">Named map search ↗</a></div>';

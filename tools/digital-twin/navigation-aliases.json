@@ -45,7 +45,11 @@
     ],
     "15": [
       "Walt Disney World Railroad Main Street Station",
-      "Main Street Station"
+      "Main Street Station",
+      "Walt Disney World Railroad - Main Street Station",
+      "Main Street U.S.A. Station",
+      "Main Street USA Station",
+      "WDW Railroad Main Street Station"
     ],
     "20": [
       "Walt Disney's Enchanted Tiki Room"
@@ -53,6 +57,9 @@
     "21": [
       "Country Bear Musical Jamboree",
       "Country Bear Jamboree"
+    ],
+    "25": [
+      "Ye Olde Christmas Shop"
     ],
     "32": [
       "Plaza del Sol Caribe Bazaar"
@@ -63,11 +70,26 @@
     "37": [
       "Jungle Navigation Co. LTD Skipper Canteen"
     ],
+    "38": [
+      "Columbia Harbor House",
+      "Columbia Harbour House Restaurant"
+    ],
     "39": [
-      "Pecos Bill Tall Tale Inn and Cafe"
+      "Pecos Bill Tall Tale Inn and Cafe",
+      "Pecos Bill Tall Tale Inn & Café"
     ],
     "40": [
       "Cosmic Ray's Starlight Café"
+    ],
+    "43": [
+      "Aloha Isle Refreshments"
+    ],
+    "47": [
+      "Cinderella's Wishing Well"
+    ],
+    "49": [
+      "Tangled Restrooms",
+      "Tangled themed restrooms"
     ],
     "54": [
       "Soarin' Around the World",
@@ -82,25 +104,42 @@
     "62": [
       "America Gardens Theatre"
     ],
+    "64": [
+      "American Adventure"
+    ],
+    "70": [
+      "World Traveler Shop",
+      "World Traveller"
+    ],
     "71": [
       "Plaza de los Amigos"
     ],
     "72": [
-      "The Fjording"
+      "The Fjording",
+      "Fjording"
     ],
     "74": [
       "Mitsukoshi Department Store",
-      "Mitsukoshi"
+      "Mitsukoshi",
+      "Mitsukoshi Gift Shop"
     ],
     "76": [
-      "La Bottega Italiana"
+      "La Bottega Italiana",
+      "Bottega Italiana"
     ],
     "77": [
       "Souk-al-Magreb",
       "Souk Al Magreb"
     ],
+    "78": [
+      "Les Vins de France"
+    ],
     "80": [
       "Space 220 Restaurant"
+    ],
+    "81": [
+      "Connections Café & Eatery",
+      "Connections Cafe and Eatery"
     ],
     "84": [
       "San Angel Inn Restaurante"
@@ -123,6 +162,15 @@
     "90": [
       "Tutto Italia Ristorante"
     ],
+    "91": [
+      "Regal Eagle Smokehouse: Craft Drafts & Barbecue"
+    ],
+    "92": [
+      "Teppan Edo Restaurant"
+    ],
+    "95": [
+      "Les Halles Boulangerie Patisserie"
+    ],
     "96": [
       "Chefs de France"
     ],
@@ -131,7 +179,12 @@
     ],
     "98": [
       "Rose & Crown Dining Room",
-      "Rose & Crown Pub"
+      "Rose & Crown Pub",
+      "Rose & Crown Pub & Dining Room",
+      "Rose and Crown Pub and Dining Room"
+    ],
+    "99": [
+      "La Cava del Tequila"
     ],
     "101": [
       "Tutto Gusto Wine Cellar"
@@ -141,7 +194,9 @@
     ],
     "105": [
       "Rose & Crown Pub",
-      "Rose & Crown Dining Room"
+      "Rose & Crown Dining Room",
+      "Rose & Crown Pub & Dining Room",
+      "Rose and Crown Pub and Dining Room"
     ],
     "107": [
       "Mitsukoshi Department Store",
@@ -172,8 +227,18 @@
     "123": [
       "For the First Time in Forever: A Frozen Sing-Along Celebration"
     ],
+    "132": [
+      "Jessie's Trading Post"
+    ],
+    "136": [
+      "Beverly Sunset"
+    ],
     "139": [
       "Docking Bay 7 Food and Cargo"
+    ],
+    "142": [
+      "Sci-Fi Dine-In Theater Restaurant",
+      "Sci Fi Dine In Theater"
     ],
     "143": [
       "The Hollywood Brown Derby"
@@ -185,6 +250,14 @@
       "The Hollywood Brown Derby Lounge",
       "The Hollywood Brown Derby"
     ],
+    "159": [
+      "Expedition Everest – Legend of the Forbidden Mountain",
+      "Expedition Everest - Legend of the Forbidden Mountain"
+    ],
+    "162": [
+      "Wildlife Express Train - Harambe Station",
+      "Harambe Station"
+    ],
     "164": [
       "Festival of the Lion King"
     ],
@@ -195,14 +268,24 @@
     "166": [
       "Feathered Friends in Flight"
     ],
+    "175": [
+      "Mombasa Marketplace"
+    ],
     "179": [
       "Satu'li Canteen"
+    ],
+    "183": [
+      "Tusker House Restaurant"
     ],
     "185": [
       "Yak & Yeti Restaurant"
     ],
     "191": [
       "Yak & Yeti Restaurant"
+    ],
+    "197": [
+      "The LEGO Store",
+      "LEGO Imagination Center"
     ],
     "198": [
       "Disney's Pin Traders"
@@ -215,6 +298,21 @@
     ],
     "210": [
       "Chef Art Smith's Homecomin'"
+    ],
+    "213": [
+      "Jaleo by José Andrés",
+      "Jaleo by Jose Andres"
+    ],
+    "215": [
+      "Raglan Road Irish Pub and Restaurant",
+      "Raglan Road Irish Pub & Restaurant"
+    ],
+    "222": [
+      "Jock Lindsey's Hangar Bar"
+    ],
+    "224": [
+      "Raglan Road Irish Pub and Restaurant",
+      "Raglan Road Irish Pub & Restaurant"
     ],
     "227": [
       "Aerophile",
@@ -231,12 +329,23 @@
     "230": [
       "AMC Disney Springs 24"
     ],
+    "231": [
+      "Flying Fish Cafe",
+      "Flying Fish Café"
+    ],
     "233": [
-      "The Cake Bake Shop by Gwendolyn Rogers"
+      "The Cake Bake Shop by Gwendolyn Rogers",
+      "The Cake Bake Shop Restaurant by Gwendolyn Rogers"
+    ],
+    "234": [
+      "Blue Ribbon Corn Dogs"
     ],
     "235": [
       "Pizza Window",
       "BoardWalk Pizza Window"
+    ],
+    "237": [
+      "AbracadaBar"
     ],
     "238": [
       "BoardWalk Joe's Marvelous Margaritas"
