@@ -1,0 +1,1960 @@
+{
+  "total": 248,
+  "originalMapped": 32,
+  "sources": [
+    "https://overpass-api.de/api/interpreter",
+    "OpenFreeMap vector tiles",
+    "Overture Maps Places (source attribution retained)"
+  ],
+  "providerErrors": [],
+  "matched": [
+    {
+      "id": 7,
+      "name": "Jungle Cruise / seasonal Jingle Cruise",
+      "park": "Magic Kingdom",
+      "matchedName": "Jungle Cruise",
+      "source": "https://www.openstreetmap.org/way/236952531",
+      "kind": "OSM named venue way"
+    },
+    {
+      "id": 10,
+      "name": "Under the Sea",
+      "park": "Magic Kingdom",
+      "matchedName": "Under the Sea: Journey of the Little Mermaid",
+      "source": "https://www.openstreetmap.org/way/296373910",
+      "kind": "OSM named venue way"
+    },
+    {
+      "id": 11,
+      "name": "The Many Adventures of Winnie the Pooh",
+      "park": "Magic Kingdom",
+      "matchedName": "The Many Adventures of Winnie the Pooh",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 12,
+      "name": "Dumbo the Flying Elephant",
+      "park": "Magic Kingdom",
+      "matchedName": "Dumbo the Flying Elephant",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 13,
+      "name": "Buzz Lightyear’s Space Ranger Spin",
+      "park": "Magic Kingdom",
+      "matchedName": "Buzz Lightyear's Space Ranger Spin",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 14,
+      "name": "PeopleMover",
+      "park": "Magic Kingdom",
+      "matchedName": "The Peoplemover",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 15,
+      "name": "Walt Disney World Railroad",
+      "park": "Magic Kingdom",
+      "matchedName": "Walt Disney World Railroad",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 16,
+      "name": "Mad Tea Party",
+      "park": "Magic Kingdom",
+      "matchedName": "Mad Tea Party",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 17,
+      "name": "The Barnstormer",
+      "park": "Magic Kingdom",
+      "matchedName": "The Barnstormer",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 18,
+      "name": "The Magic Carpets of Aladdin",
+      "park": "Magic Kingdom",
+      "matchedName": "The Magic Carpets of Aladdin",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 20,
+      "name": "Enchanted Tiki Room",
+      "park": "Magic Kingdom",
+      "matchedName": "Walt Disney's Enchanted Tiki Room",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 21,
+      "name": "Country Bear Musical Jamboree",
+      "park": "Magic Kingdom",
+      "matchedName": "Country Bear Musical Jamboree",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 22,
+      "name": "Mickey’s PhilharMagic",
+      "park": "Magic Kingdom",
+      "matchedName": "Mickey's PhilharMagic",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 23,
+      "name": "Emporium",
+      "park": "Magic Kingdom",
+      "matchedName": "Emporium",
+      "source": "https://www.openstreetmap.org/node/6253846006",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 24,
+      "name": "Uptown Jewelers",
+      "park": "Magic Kingdom",
+      "matchedName": "Uptown Jewelers",
+      "source": "https://www.openstreetmap.org/node/1307107795",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 25,
+      "name": "Ye Olde Christmas Shoppe",
+      "park": "Magic Kingdom",
+      "matchedName": "Ye Olde Christmas Shoppe",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 26,
+      "name": "Memento Mori",
+      "park": "Magic Kingdom",
+      "matchedName": "Memento Mori",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 27,
+      "name": "Frontier Trading Post",
+      "park": "Magic Kingdom",
+      "matchedName": "Frontier Trading Post",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 28,
+      "name": "Big Top Souvenirs",
+      "park": "Magic Kingdom",
+      "matchedName": "Big Top Souvenirs",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 29,
+      "name": "Bonjour! Village Gifts",
+      "park": "Magic Kingdom",
+      "matchedName": "Bonjour! Village Gifts",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 30,
+      "name": "Hundred Acre Goods",
+      "park": "Magic Kingdom",
+      "matchedName": "Hundred Acre Goods",
+      "source": "https://www.openstreetmap.org/node/3001693971",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 31,
+      "name": "Star Traders",
+      "park": "Magic Kingdom",
+      "matchedName": "Star Traders",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 32,
+      "name": "Pirates attraction merchandise",
+      "park": "Magic Kingdom",
+      "matchedName": "Plaza del Sol Caribe Bazaar",
+      "source": "https://www.openstreetmap.org/node/3015841546",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 33,
+      "name": "Be Our Guest",
+      "park": "Magic Kingdom",
+      "matchedName": "Be Our Guest Restaurant",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 34,
+      "name": "Cinderella’s Royal Table",
+      "park": "Magic Kingdom",
+      "matchedName": "Cinderella's Royal Table",
+      "source": "https://www.openstreetmap.org/node/490262818",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 35,
+      "name": "Crystal Palace",
+      "park": "Magic Kingdom",
+      "matchedName": "The Crystal Palace",
+      "source": "https://www.openstreetmap.org/node/3000238896",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 36,
+      "name": "Liberty Tree Tavern",
+      "park": "Magic Kingdom",
+      "matchedName": "Liberty Tree Tavern",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 37,
+      "name": "Skipper Canteen",
+      "park": "Magic Kingdom",
+      "matchedName": "Jungle Navigation Co. LTD. Skipper Canteen",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 38,
+      "name": "Columbia Harbour House",
+      "park": "Magic Kingdom",
+      "matchedName": "Columbia Harbour House",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 40,
+      "name": "Cosmic Ray’s",
+      "park": "Magic Kingdom",
+      "matchedName": "Cosmic Ray's Starlight Café",
+      "source": "https://www.openstreetmap.org/node/3000102895",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 41,
+      "name": "Casey’s Corner",
+      "park": "Magic Kingdom",
+      "matchedName": "Casey's Corner",
+      "source": "https://www.openstreetmap.org/node/1270691473",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 42,
+      "name": "Sleepy Hollow",
+      "park": "Magic Kingdom",
+      "matchedName": "Sleepy Hollow",
+      "source": "https://www.openstreetmap.org/node/539199567",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 43,
+      "name": "Aloha Isle",
+      "park": "Magic Kingdom",
+      "matchedName": "Aloha Isle",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 44,
+      "name": "Gaston’s Tavern",
+      "park": "Magic Kingdom",
+      "matchedName": "Gaston's Tavern",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 49,
+      "name": "Tangled restroom lanterns",
+      "park": "Magic Kingdom",
+      "matchedName": "Tangled Restrooms",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 54,
+      "name": "Soarin’",
+      "park": "EPCOT",
+      "matchedName": "Soarin'",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 55,
+      "name": "Living with the Land",
+      "park": "EPCOT",
+      "matchedName": "Living With The Land",
+      "source": "https://www.openstreetmap.org/node/2989757939",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 56,
+      "name": "Journey of Water, Inspired by Moana",
+      "park": "EPCOT",
+      "matchedName": "Journey Of Water, Inspired By Moana",
+      "source": "https://www.openstreetmap.org/node/11535865228",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 57,
+      "name": "The Seas with Nemo & Friends",
+      "park": "EPCOT",
+      "matchedName": "The Seas with Nemo & Friends",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 58,
+      "name": "Journey Into Imagination With Figment",
+      "park": "EPCOT",
+      "matchedName": "Journey Into Imagination With Figment",
+      "source": "https://www.openstreetmap.org/node/2989730651",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 61,
+      "name": "Gran Fiesta Tour",
+      "park": "EPCOT",
+      "matchedName": "Gran Fiesta Tour Starring The Three Caballeros",
+      "source": "https://www.openstreetmap.org/node/2441107360",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 62,
+      "name": "Candlelight Processional",
+      "park": "EPCOT",
+      "matchedName": "Candlelight Processional",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 64,
+      "name": "The American Adventure",
+      "park": "EPCOT",
+      "matchedName": "The American Adventure",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 65,
+      "name": "Canada Far and Wide",
+      "park": "EPCOT",
+      "matchedName": "Canada Far and Wide",
+      "source": "https://www.openstreetmap.org/way/295396535",
+      "kind": "OSM named venue way"
+    },
+    {
+      "id": 66,
+      "name": "Reflections of China",
+      "park": "EPCOT",
+      "matchedName": "Reflections of China",
+      "source": "https://www.openstreetmap.org/node/595705468",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 67,
+      "name": "Creations Shop",
+      "park": "EPCOT",
+      "matchedName": "Creations Shop",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 68,
+      "name": "Treasures of Xandar",
+      "park": "EPCOT",
+      "matchedName": "Treasures of Xandar",
+      "source": "https://www.openstreetmap.org/node/12825175778",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 69,
+      "name": "Gateway Gifts",
+      "park": "EPCOT",
+      "matchedName": "Gateway Gifts",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 70,
+      "name": "World Traveler",
+      "park": "EPCOT",
+      "matchedName": "World Traveler",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 71,
+      "name": "Plaza de los Amigos",
+      "park": "EPCOT",
+      "matchedName": "Plaza de los Amigos",
+      "source": "https://www.openstreetmap.org/node/2993384458",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 72,
+      "name": "The Fjording",
+      "park": "EPCOT",
+      "matchedName": "The Fjording",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 73,
+      "name": "House of Good Fortune",
+      "park": "EPCOT",
+      "matchedName": "House of Good Fortune",
+      "source": "https://www.openstreetmap.org/node/2993376351",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 74,
+      "name": "Mitsukoshi",
+      "park": "EPCOT",
+      "matchedName": "Mitsukoshi Department Store",
+      "source": "https://www.openstreetmap.org/node/593876330",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 75,
+      "name": "Karamell-Küche",
+      "park": "EPCOT",
+      "matchedName": "Karamell Küche",
+      "source": "https://www.openstreetmap.org/node/2993332954",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 76,
+      "name": "La Bottega Italiana",
+      "park": "EPCOT",
+      "matchedName": "La Bottega Italiana",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 77,
+      "name": "Souk-al-Magreb",
+      "park": "EPCOT",
+      "matchedName": "Souk-al-Magreb",
+      "source": "https://www.openstreetmap.org/node/4852402677",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 79,
+      "name": "The Tea Caddy",
+      "park": "EPCOT",
+      "matchedName": "The Tea Caddy",
+      "source": "https://www.openstreetmap.org/node/567531332",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 80,
+      "name": "Space 220",
+      "park": "EPCOT",
+      "matchedName": "Space 220 Restaurant",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 81,
+      "name": "Connections Eatery",
+      "park": "EPCOT",
+      "matchedName": "Connections Eatery",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 82,
+      "name": "Garden Grill",
+      "park": "EPCOT",
+      "matchedName": "The Garden Grill",
+      "source": "https://www.openstreetmap.org/node/2734772673",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 83,
+      "name": "Sunshine Seasons",
+      "park": "EPCOT",
+      "matchedName": "Sunshine Seasons",
+      "source": "https://www.openstreetmap.org/node/567544364",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 84,
+      "name": "San Angel Inn",
+      "park": "EPCOT",
+      "matchedName": "San Angel Inn Restaurante",
+      "source": "https://www.openstreetmap.org/node/595705466",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 85,
+      "name": "La Cantina de San Angel",
+      "park": "EPCOT",
+      "matchedName": "La Cantina de San Angel",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 86,
+      "name": "Kringla Bakeri Og Kafe",
+      "park": "EPCOT",
+      "matchedName": "Kringla Bakeri Og Kafe",
+      "source": "https://www.openstreetmap.org/node/2993376231",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 87,
+      "name": "Nine Dragons",
+      "park": "EPCOT",
+      "matchedName": "Nine Dragons Restaurant",
+      "source": "https://www.openstreetmap.org/node/490274317",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 88,
+      "name": "Biergarten",
+      "park": "EPCOT",
+      "matchedName": "Biergarten Restaurant",
+      "source": "https://www.openstreetmap.org/node/490274315",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 89,
+      "name": "Via Napoli",
+      "park": "EPCOT",
+      "matchedName": "Via Napoli Ristorante e Pizzeria",
+      "source": "https://www.openstreetmap.org/way/295592671",
+      "kind": "OSM named venue way"
+    },
+    {
+      "id": 90,
+      "name": "Tutto Italia",
+      "park": "EPCOT",
+      "matchedName": "Tutto Italia Ristorante",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 91,
+      "name": "Regal Eagle Smokehouse",
+      "park": "EPCOT",
+      "matchedName": "Regal Eagle Smokehouse",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 92,
+      "name": "Teppan Edo",
+      "park": "EPCOT",
+      "matchedName": "Teppan Edo",
+      "source": "https://www.openstreetmap.org/node/593876328",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 94,
+      "name": "Spice Road Table",
+      "park": "EPCOT",
+      "matchedName": "Spice Road Table",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 96,
+      "name": "Chefs de France",
+      "park": "EPCOT",
+      "matchedName": "Chefs de France",
+      "source": "https://www.openstreetmap.org/node/567539827",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 97,
+      "name": "Le Cellier",
+      "park": "EPCOT",
+      "matchedName": "Le Cellier Steakhouse",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 98,
+      "name": "Rose & Crown",
+      "park": "EPCOT",
+      "matchedName": "Rose & Crown Pub & Dining Room",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 100,
+      "name": "Choza de Margarita",
+      "park": "EPCOT",
+      "matchedName": "Choza de Margarita",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 101,
+      "name": "Tutto Gusto",
+      "park": "EPCOT",
+      "matchedName": "Tutto Gusto Wine Cellar",
+      "source": "https://www.openstreetmap.org/node/2995502834",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 104,
+      "name": "Les Vins des Chefs de France",
+      "park": "EPCOT",
+      "matchedName": "Les Vins des Chefs de France",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 107,
+      "name": "Pick-a-Pearl at Mitsukoshi (verify)",
+      "park": "EPCOT",
+      "matchedName": "Mitsukoshi Department Store",
+      "source": "https://www.openstreetmap.org/node/593876330",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 108,
+      "name": "Indoor nighttime village inside Mexico pyramid",
+      "park": "EPCOT",
+      "matchedName": "Mexico Pavilion",
+      "source": "https://www.openstreetmap.org/node/2993384455",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 109,
+      "name": "Morocco pavilion architecture",
+      "park": "EPCOT",
+      "matchedName": "Morocco Pavilion",
+      "source": "https://www.openstreetmap.org/node/2993257884",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 110,
+      "name": "Figment references",
+      "park": "EPCOT",
+      "matchedName": "Journey Into Imagination With Figment",
+      "source": "https://www.openstreetmap.org/node/2989730651",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 116,
+      "name": "Alien Swirling Saucers",
+      "park": "Hollywood Studios",
+      "matchedName": "Alien Swirling Saucers",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 118,
+      "name": "Rock ’n’ Roller Coaster (verify current theme)",
+      "park": "Hollywood Studios",
+      "matchedName": "Rock 'n' Roller Coaster",
+      "source": "https://www.openstreetmap.org/way/357021885",
+      "kind": "OSM named venue way"
+    },
+    {
+      "id": 121,
+      "name": "Indiana Jones Epic Stunt Spectacular!",
+      "park": "Hollywood Studios",
+      "matchedName": "Indiana Jones Epic Stunt Spectacular!",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 122,
+      "name": "Beauty and the Beast",
+      "park": "Hollywood Studios",
+      "matchedName": "Beauty and the Beast - Live on Stage",
+      "source": "https://www.openstreetmap.org/node/6486085107",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 123,
+      "name": "Frozen Sing-Along",
+      "park": "Hollywood Studios",
+      "matchedName": "For the First Time in Forever: A Frozen Sing-Along Celebration",
+      "source": "https://www.openstreetmap.org/way/235996925",
+      "kind": "OSM named venue way"
+    },
+    {
+      "id": 128,
+      "name": "Toydarian Toymaker",
+      "park": "Hollywood Studios",
+      "matchedName": "Toydarian Toymaker",
+      "source": "https://www.openstreetmap.org/node/6562303391",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 129,
+      "name": "Black Spire Outfitters",
+      "park": "Hollywood Studios",
+      "matchedName": "Black Spire Outfitters",
+      "source": "https://www.openstreetmap.org/node/6562275881",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 130,
+      "name": "Creature Stall",
+      "park": "Hollywood Studios",
+      "matchedName": "Creature Stall",
+      "source": "https://www.openstreetmap.org/node/6562303386",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 131,
+      "name": "Tatooine Traders",
+      "park": "Hollywood Studios",
+      "matchedName": "Tatooine Traders",
+      "source": "https://www.openstreetmap.org/node/2985424634",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 133,
+      "name": "Mickey’s of Hollywood",
+      "park": "Hollywood Studios",
+      "matchedName": "Mickey's of Hollywood",
+      "source": "https://www.openstreetmap.org/node/2985065673",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 134,
+      "name": "Celebrity 5 & 10",
+      "park": "Hollywood Studios",
+      "matchedName": "Celebrity 5 & 10",
+      "source": "https://www.openstreetmap.org/node/2985065692",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 135,
+      "name": "Keystone Clothiers",
+      "park": "Hollywood Studios",
+      "matchedName": "Keystone Clothiers",
+      "source": "https://www.openstreetmap.org/node/2985376955",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 136,
+      "name": "Beverly Sunset Boutique",
+      "park": "Hollywood Studios",
+      "matchedName": "Beverly Sunset Boutique",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 137,
+      "name": "Frozen Fractal Gifts",
+      "park": "Hollywood Studios",
+      "matchedName": "Frozen Fractal Gifts",
+      "source": "https://www.openstreetmap.org/node/2985424030",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 138,
+      "name": "Oga’s Cantina",
+      "park": "Hollywood Studios",
+      "matchedName": "Oga's Cantina",
+      "source": "https://www.openstreetmap.org/node/6562275878",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 139,
+      "name": "Docking Bay 7",
+      "park": "Hollywood Studios",
+      "matchedName": "Docking Bay 7",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 140,
+      "name": "Ronto Roasters",
+      "park": "Hollywood Studios",
+      "matchedName": "Ronto Roasters",
+      "source": "https://www.openstreetmap.org/node/6562275876",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 141,
+      "name": "50’s Prime Time Café",
+      "park": "Hollywood Studios",
+      "matchedName": "50's Prime Time Cafe",
+      "source": "https://www.openstreetmap.org/node/598613161",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 142,
+      "name": "Sci-Fi Dine-In",
+      "park": "Hollywood Studios",
+      "matchedName": "Sci-Fi Dine-In Theater Restaurant",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 143,
+      "name": "Hollywood Brown Derby",
+      "park": "Hollywood Studios",
+      "matchedName": "The Hollywood Brown Derby",
+      "source": "https://www.openstreetmap.org/node/2417938562",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 144,
+      "name": "Roundup Rodeo BBQ",
+      "park": "Hollywood Studios",
+      "matchedName": "Roundup Rodeo BBQ",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 145,
+      "name": "Woody’s Lunch Box",
+      "park": "Hollywood Studios",
+      "matchedName": "Woody's Lunch Box",
+      "source": "https://www.openstreetmap.org/node/6419360167",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 146,
+      "name": "ABC Commissary",
+      "park": "Hollywood Studios",
+      "matchedName": "ABC Commissary",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 147,
+      "name": "Backlot Express",
+      "park": "Hollywood Studios",
+      "matchedName": "Backlot Express",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 148,
+      "name": "Oga’s Cantina",
+      "park": "Hollywood Studios",
+      "matchedName": "Oga's Cantina",
+      "source": "https://www.openstreetmap.org/node/6562275878",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 149,
+      "name": "BaseLine Tap House",
+      "park": "Hollywood Studios",
+      "matchedName": "BaseLine Tap House",
+      "source": "https://www.openstreetmap.org/node/4998909640",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 150,
+      "name": "Brown Derby Lounge",
+      "park": "Hollywood Studios",
+      "matchedName": "The Hollywood Brown Derby",
+      "source": "https://www.openstreetmap.org/node/2417938562",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 151,
+      "name": "Tune-In Lounge",
+      "park": "Hollywood Studios",
+      "matchedName": "Tune-In Lounge",
+      "source": "https://www.openstreetmap.org/node/2985065672",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 159,
+      "name": "Expedition Everest",
+      "park": "Animal Kingdom",
+      "matchedName": "Expedition Everest",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 164,
+      "name": "Festival of the Lion King",
+      "park": "Animal Kingdom",
+      "matchedName": "Festival of the Lion King",
+      "source": "https://www.openstreetmap.org/way/295881759",
+      "kind": "OSM named venue way"
+    },
+    {
+      "id": 165,
+      "name": "Finding Nemo: The Big Blue... and Beyond! (verify)",
+      "park": "Animal Kingdom",
+      "matchedName": "Finding Nemo: The Big Blue... and Beyond!",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 166,
+      "name": "Feathered Friends in Flight!",
+      "park": "Animal Kingdom",
+      "matchedName": "Feathered Friends in Flight!",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 168,
+      "name": "Gorilla Falls Exploration Trail",
+      "park": "Animal Kingdom",
+      "matchedName": "Gorilla Falls Exploration Trail",
+      "source": "https://www.openstreetmap.org/node/6351547864",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 169,
+      "name": "Maharajah Jungle Trek",
+      "park": "Animal Kingdom",
+      "matchedName": "Maharajah Jungle Trek",
+      "source": "https://www.openstreetmap.org/node/584568741",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 171,
+      "name": "Conservation Station",
+      "park": "Animal Kingdom",
+      "matchedName": "Conservation Station",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 172,
+      "name": "Island Mercantile",
+      "park": "Animal Kingdom",
+      "matchedName": "Island Mercantile",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 173,
+      "name": "Discovery Trading Company",
+      "park": "Animal Kingdom",
+      "matchedName": "Discovery Trading Company",
+      "source": "https://www.openstreetmap.org/node/6426930681",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 174,
+      "name": "Windtraders",
+      "park": "Animal Kingdom",
+      "matchedName": "Windtraders",
+      "source": "https://www.openstreetmap.org/node/6255996582",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 175,
+      "name": "Mombasa Marketplace",
+      "park": "Animal Kingdom",
+      "matchedName": "Mombasa Marketplace",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 176,
+      "name": "Ziwani Traders",
+      "park": "Animal Kingdom",
+      "matchedName": "Ziwani Traders",
+      "source": "https://www.openstreetmap.org/node/2436713497",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 177,
+      "name": "Serka Zong Bazaar",
+      "park": "Animal Kingdom",
+      "matchedName": "Serka Zong Bazaar",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 178,
+      "name": "Garden Gate Gifts",
+      "park": "Animal Kingdom",
+      "matchedName": "Garden Gate Gifts",
+      "source": "https://www.openstreetmap.org/node/2995255914",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 179,
+      "name": "Satu’li Canteen",
+      "park": "Animal Kingdom",
+      "matchedName": "Satu'li Canteen",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 180,
+      "name": "Pongu Pongu",
+      "park": "Animal Kingdom",
+      "matchedName": "Pongu Pongu",
+      "source": "https://www.openstreetmap.org/node/4836315342",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 181,
+      "name": "Tiffins",
+      "park": "Animal Kingdom",
+      "matchedName": "Tiffins",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 182,
+      "name": "Nomad Lounge",
+      "park": "Animal Kingdom",
+      "matchedName": "Nomad Lounge",
+      "source": "https://www.openstreetmap.org/node/4213192860",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 183,
+      "name": "Tusker House",
+      "park": "Animal Kingdom",
+      "matchedName": "Tusker House Restaurant",
+      "source": "https://www.openstreetmap.org/node/541010569",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 184,
+      "name": "Harambe Market",
+      "park": "Animal Kingdom",
+      "matchedName": "Harambe Market",
+      "source": "https://www.openstreetmap.org/node/3491941115",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 185,
+      "name": "Yak & Yeti",
+      "park": "Animal Kingdom",
+      "matchedName": "Yak & Yeti Restaurant",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 186,
+      "name": "Flame Tree Barbecue",
+      "park": "Animal Kingdom",
+      "matchedName": "Flame Tree Barbecue",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 187,
+      "name": "Restaurantosaurus (verify)",
+      "park": "Animal Kingdom",
+      "matchedName": "Restaurantosaurus",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 188,
+      "name": "Nomad Lounge",
+      "park": "Animal Kingdom",
+      "matchedName": "Nomad Lounge",
+      "source": "https://www.openstreetmap.org/node/4213192860",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 189,
+      "name": "Dawa Bar",
+      "park": "Animal Kingdom",
+      "matchedName": "Dawa Bar",
+      "source": "https://www.openstreetmap.org/node/2996503993",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 190,
+      "name": "Pongu Pongu",
+      "park": "Animal Kingdom",
+      "matchedName": "Pongu Pongu",
+      "source": "https://www.openstreetmap.org/node/4836315342",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 191,
+      "name": "Yak & Yeti",
+      "park": "Animal Kingdom",
+      "matchedName": "Yak & Yeti Restaurant",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 196,
+      "name": "World of Disney",
+      "park": "Disney Springs",
+      "matchedName": "World of Disney",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 197,
+      "name": "LEGO Store",
+      "park": "Disney Springs",
+      "matchedName": "The LEGO Store",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 198,
+      "name": "Disney’s Pin Traders",
+      "park": "Disney Springs",
+      "matchedName": "Disney's Pin Traders",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 199,
+      "name": "Disney’s Days of Christmas",
+      "park": "Disney Springs",
+      "matchedName": "Disney's Days of Christmas",
+      "source": "https://www.openstreetmap.org/node/2961861364",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 200,
+      "name": "Marketplace Co-Op",
+      "park": "Disney Springs",
+      "matchedName": "Marketplace Co-Op",
+      "source": "https://www.openstreetmap.org/node/2961879355",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 201,
+      "name": "UNIQLO",
+      "park": "Disney Springs",
+      "matchedName": "Uniqlo",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 202,
+      "name": "ZARA",
+      "park": "Disney Springs",
+      "matchedName": "Zara",
+      "source": "https://www.openstreetmap.org/node/5062889118",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 203,
+      "name": "Sephora",
+      "park": "Disney Springs",
+      "matchedName": "Sephora",
+      "source": "https://www.openstreetmap.org/node/5062888981",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 204,
+      "name": "Kate Spade",
+      "park": "Disney Springs",
+      "matchedName": "Kate Spade",
+      "source": "https://www.openstreetmap.org/node/5062889153",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 205,
+      "name": "LACOSTE",
+      "park": "Disney Springs",
+      "matchedName": "Lacoste",
+      "source": "https://www.openstreetmap.org/node/5062888982",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 206,
+      "name": "Under Armour",
+      "park": "Disney Springs",
+      "matchedName": "Under Armour",
+      "source": "https://www.openstreetmap.org/node/5062889060",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 207,
+      "name": "Vera Bradley",
+      "park": "Disney Springs",
+      "matchedName": "Vera Bradley",
+      "source": "https://www.openstreetmap.org/node/5062889158",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 208,
+      "name": "Tren-D",
+      "park": "Disney Springs",
+      "matchedName": "Tren-D",
+      "source": "https://www.openstreetmap.org/node/2961532323",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 209,
+      "name": "The BOATHOUSE",
+      "park": "Disney Springs",
+      "matchedName": "The Boathouse",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 210,
+      "name": "Chef Art Smith’s Homecomin’",
+      "park": "Disney Springs",
+      "matchedName": "Chef Art Smith's Homecomin'",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 211,
+      "name": "Wine Bar George",
+      "park": "Disney Springs",
+      "matchedName": "Wine Bar George",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 212,
+      "name": "Morimoto Asia",
+      "park": "Disney Springs",
+      "matchedName": "Morimoto Asia",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 213,
+      "name": "Jaleo",
+      "park": "Disney Springs",
+      "matchedName": "Jaleo",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 214,
+      "name": "The Edison",
+      "park": "Disney Springs",
+      "matchedName": "The Edison",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 215,
+      "name": "Raglan Road",
+      "park": "Disney Springs",
+      "matchedName": "Raglan Road Irish Pub and Restaurant",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 216,
+      "name": "The Polite Pig",
+      "park": "Disney Springs",
+      "matchedName": "The Polite Pig",
+      "source": "https://www.openstreetmap.org/node/5062888937",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 217,
+      "name": "T-REX",
+      "park": "Disney Springs",
+      "matchedName": "T-REX",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 218,
+      "name": "D-Luxe Burger",
+      "park": "Disney Springs",
+      "matchedName": "D-Luxe Burger",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 219,
+      "name": "Gideon’s Bakehouse",
+      "park": "Disney Springs",
+      "matchedName": "Gideon‘s Bakehouse",
+      "source": "https://www.openstreetmap.org/node/8677080117",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 220,
+      "name": "Amorette’s Patisserie",
+      "park": "Disney Springs",
+      "matchedName": "Amorette's Patisserie",
+      "source": "https://www.openstreetmap.org/node/5062888941",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 221,
+      "name": "Wine Bar George",
+      "park": "Disney Springs",
+      "matchedName": "Wine Bar George",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 222,
+      "name": "Jock Lindsey’s Hangar Bar",
+      "park": "Disney Springs",
+      "matchedName": "Jock Lindsey's Hangar Bar",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 223,
+      "name": "The Edison",
+      "park": "Disney Springs",
+      "matchedName": "The Edison",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 224,
+      "name": "Raglan Road",
+      "park": "Disney Springs",
+      "matchedName": "Raglan Road Irish Pub and Restaurant",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 225,
+      "name": "House of Blues",
+      "park": "Disney Springs",
+      "matchedName": "House of Blues",
+      "source": "https://www.openstreetmap.org/node/3483463621",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 227,
+      "name": "Aerophile balloon",
+      "park": "Disney Springs",
+      "matchedName": "Aerophile",
+      "source": "https://www.openstreetmap.org/node/11028811186",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 228,
+      "name": "Vintage Amphicar rides",
+      "park": "Disney Springs",
+      "matchedName": "The Boathouse",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 229,
+      "name": "Drawn to Life by Cirque du Soleil",
+      "park": "Disney Springs",
+      "matchedName": "Drawn to Life by Cirque du Soleil",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 230,
+      "name": "AMC Disney Springs 24",
+      "park": "Disney Springs",
+      "matchedName": "AMC Disney Springs 24",
+      "source": "https://www.openstreetmap.org/way/292450920",
+      "kind": "OSM named venue way"
+    },
+    {
+      "id": 231,
+      "name": "Flying Fish",
+      "park": "BoardWalk",
+      "matchedName": "Flying Fish",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 232,
+      "name": "Trattoria al Forno",
+      "park": "BoardWalk",
+      "matchedName": "Trattoria al Forno",
+      "source": "https://www.openstreetmap.org/node/3242017747",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 233,
+      "name": "The Cake Bake Shop",
+      "park": "BoardWalk",
+      "matchedName": "The Cake Bake Shop by Gwendolyn Rogers",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 235,
+      "name": "Pizza Window",
+      "park": "BoardWalk",
+      "matchedName": "Pizza Window",
+      "source": "https://www.openstreetmap.org/node/7253280926",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 236,
+      "name": "BoardWalk Ice Cream",
+      "park": "BoardWalk",
+      "matchedName": "Boardwalk Ice Cream",
+      "source": "https://www.openstreetmap.org/node/9745868281",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 237,
+      "name": "AbracadaBar",
+      "park": "BoardWalk",
+      "matchedName": "AbracadaBar",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 238,
+      "name": "BoardWalk Joe’s Marvelous Margaritas",
+      "park": "BoardWalk",
+      "matchedName": "BoardWalk Joe's Marvelous Margaritas",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 239,
+      "name": "Hurly-Burly (verify)",
+      "park": "BoardWalk",
+      "matchedName": "Hurly-Burly",
+      "source": "https://www.openstreetmap.org/node/2986112972",
+      "kind": "OSM named venue node"
+    },
+    {
+      "id": 244,
+      "name": "Jellyrolls (verify current status)",
+      "park": "BoardWalk",
+      "matchedName": "Jellyrolls",
+      "source": "https://overturemaps.org/",
+      "kind": "Overture named place"
+    },
+    {
+      "id": 245,
+      "name": "Atlantic Dance Hall (verify)",
+      "park": "BoardWalk",
+      "matchedName": "Atlantic Dance Hall",
+      "source": "https://openfreemap.org/",
+      "kind": "OSM vector-tile poi"
+    },
+    {
+      "id": 248,
+      "name": "Crystal Arts",
+      "park": "Magic Kingdom",
+      "matchedName": "Crystal Arts",
+      "source": "https://www.openstreetmap.org/node/3015878585",
+      "kind": "OSM named venue node"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": 39,
+      "name": "Pecos Bill",
+      "park": "Magic Kingdom",
+      "category": "Food",
+      "possibleMatches": []
+    },
+    {
+      "id": 47,
+      "name": "Cinderella wishing well",
+      "park": "Magic Kingdom",
+      "category": "Hidden details",
+      "possibleMatches": [
+        {
+          "score": 0.649,
+          "name": "Cinderella Castle",
+          "lon": -81.5811792,
+          "lat": 28.419502,
+          "source": "https://www.openstreetmap.org/way/121516748",
+          "kind": "OSM named venue way"
+        },
+        {
+          "score": 0.649,
+          "name": "Cinderella Castle",
+          "lon": -81.58118426799774,
+          "lat": 28.41950411782568,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        },
+        {
+          "score": 0.649,
+          "name": "Cinderella Castle",
+          "lon": -81.58118426799774,
+          "lat": 28.41950411782568,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        },
+        {
+          "score": 0.649,
+          "name": "Cinderella Castle",
+          "lon": -81.58118426799774,
+          "lat": 28.41950411782568,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        },
+        {
+          "score": 0.649,
+          "name": "Cinderella Castle",
+          "lon": -81.58118426799774,
+          "lat": 28.41950411782568,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "name": "Les Vins de France",
+      "park": "EPCOT",
+      "category": "Shops",
+      "possibleMatches": [
+        {
+          "score": 0.968,
+          "name": "Les Vins des France",
+          "lon": -81.5528514,
+          "lat": 28.3688107,
+          "source": "https://www.openstreetmap.org/node/2991742089",
+          "kind": "OSM named venue node"
+        },
+        {
+          "score": 0.968,
+          "name": "Les Vins des France",
+          "lon": -81.55284941196442,
+          "lat": 28.36881194796416,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        },
+        {
+          "score": 0.857,
+          "name": "Les Vins de France @ Epcot",
+          "lon": -81.54606,
+          "lat": 28.37113,
+          "source": "https://overturemaps.org/",
+          "kind": "Overture named place"
+        },
+        {
+          "score": 0.789,
+          "name": "Les Vins des Chefs de France",
+          "lon": -81.5523223,
+          "lat": 28.3690212,
+          "source": "https://www.openstreetmap.org/way/118653061",
+          "kind": "OSM named venue way"
+        },
+        {
+          "score": 0.789,
+          "name": "Les Vins des Chefs de France",
+          "lon": -81.5523236989975,
+          "lat": 28.369019636156313,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "name": "Les Halles Boulangerie-Patisserie",
+      "park": "EPCOT",
+      "category": "Food",
+      "possibleMatches": [
+        {
+          "score": 1.0,
+          "name": "Les Halles Boulangerie Patisserie",
+          "lon": -81.55295814,
+          "lat": 28.36862992,
+          "source": "https://overturemaps.org/",
+          "kind": "Overture named place"
+        },
+        {
+          "score": 1.0,
+          "name": "Les Halles Boulangerie-Patisserie",
+          "lon": -81.54799850303955,
+          "lat": 28.36718594443717,
+          "source": "https://overturemaps.org/",
+          "kind": "Overture named place"
+        },
+        {
+          "score": 0.952,
+          "name": "Les Halles Boulangerie & Pâtisserie",
+          "lon": -81.5530433,
+          "lat": 28.3684608,
+          "source": "https://www.openstreetmap.org/way/305094685",
+          "kind": "OSM named venue way"
+        },
+        {
+          "score": 0.952,
+          "name": "Les Halles Boulangerie & Pâtisserie",
+          "lon": -81.55305325984955,
+          "lat": 28.368457933063212,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        },
+        {
+          "score": 0.952,
+          "name": "Les Halles Boulangerie & Pâtisserie",
+          "lon": -81.55305384259132,
+          "lat": 28.3684555,
+          "source": "https://overturemaps.org/",
+          "kind": "Overture named building"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "name": "La Cava del Tequila",
+      "park": "EPCOT",
+      "category": "Alcohol",
+      "possibleMatches": [
+        {
+          "score": 1.0,
+          "name": "La Cava del Tequila",
+          "lon": -81.54707186822407,
+          "lat": 28.371587383856344,
+          "source": "https://overturemaps.org/",
+          "kind": "Overture named place"
+        },
+        {
+          "score": 1.0,
+          "name": "La Cava del Tequila",
+          "lon": -81.550266,
+          "lat": 28.375578,
+          "source": "https://overturemaps.org/",
+          "kind": "Overture named place"
+        },
+        {
+          "score": 0.938,
+          "name": "La Cava de Tequilla",
+          "lon": -81.5471977,
+          "lat": 28.3715686,
+          "source": "https://www.openstreetmap.org/node/2993384456",
+          "kind": "OSM named venue node"
+        },
+        {
+          "score": 0.938,
+          "name": "La Cava de Tequilla",
+          "lon": -81.54719531536102,
+          "lat": 28.37156850358533,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Rose & Crown Pub",
+      "park": "EPCOT",
+      "category": "Alcohol",
+      "possibleMatches": [
+        {
+          "score": 1.0,
+          "name": "Rose & Crown Pub",
+          "lon": -81.55164388,
+          "lat": 28.37050536,
+          "source": "https://overturemaps.org/",
+          "kind": "Overture named place"
+        },
+        {
+          "score": 1.0,
+          "name": "Rose & Crown Pub",
+          "lon": -81.550266,
+          "lat": 28.375578,
+          "source": "https://overturemaps.org/",
+          "kind": "Overture named place"
+        },
+        {
+          "score": 0.698,
+          "name": "Rose & Crown Pub and Dining Room",
+          "lon": -81.5516281,
+          "lat": 28.3703906,
+          "source": "https://www.openstreetmap.org/way/44486037",
+          "kind": "OSM named venue way"
+        },
+        {
+          "score": 0.698,
+          "name": "Rose & Crown Pub & Dining Room",
+          "lon": -81.5516048669815,
+          "lat": 28.370364879374396,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        },
+        {
+          "score": 0.698,
+          "name": "The Rose & Crown Pub & Dining Room",
+          "lon": -81.552114,
+          "lat": 28.36767,
+          "source": "https://overturemaps.org/",
+          "kind": "Overture named place"
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "name": "Jessie’s Trading Post",
+      "park": "Hollywood Studios",
+      "category": "Shops",
+      "possibleMatches": []
+    },
+    {
+      "id": 162,
+      "name": "Wildlife Express Train",
+      "park": "Animal Kingdom",
+      "category": "Rides",
+      "possibleMatches": [
+        {
+          "score": 1.0,
+          "name": "Wildlife Express Train",
+          "lon": -81.5906955,
+          "lat": 28.3613099,
+          "source": "https://www.openstreetmap.org/way/43303936",
+          "kind": "OSM named venue way"
+        },
+        {
+          "score": 1.0,
+          "name": "Wildlife Express Train",
+          "lon": -81.5908012,
+          "lat": 28.3621702,
+          "source": "https://www.openstreetmap.org/way/146294285",
+          "kind": "OSM named venue way"
+        },
+        {
+          "score": 1.0,
+          "name": "Wildlife Express Train",
+          "lon": -81.5908012,
+          "lat": 28.3618108,
+          "source": "https://www.openstreetmap.org/relation/1965407",
+          "kind": "OSM named feature relation"
+        },
+        {
+          "score": 1.0,
+          "name": "Wildlife Express Train",
+          "lon": -81.59139052,
+          "lat": 28.35974008,
+          "source": "https://overturemaps.org/",
+          "kind": "Overture named place"
+        },
+        {
+          "score": 0.909,
+          "name": "Wildlife Express Trainshed",
+          "lon": -81.5918374,
+          "lat": 28.361373,
+          "source": "https://www.openstreetmap.org/way/43534601",
+          "kind": "OSM named feature way"
+        }
+      ]
+    },
+    {
+      "id": 193,
+      "name": "Tree of Life animal carvings",
+      "park": "Animal Kingdom",
+      "category": "Hidden details",
+      "possibleMatches": [
+        {
+          "score": 0.684,
+          "name": "Tree of Life Cart",
+          "lon": -81.589815,
+          "lat": 28.3575722,
+          "source": "https://www.openstreetmap.org/way/295765639",
+          "kind": "OSM named venue way"
+        },
+        {
+          "score": 0.684,
+          "name": "Tree of Life Cart",
+          "lon": -81.58981561660767,
+          "lat": 28.35757257849251,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        },
+        {
+          "score": 0.684,
+          "name": "Tree of Life Cart",
+          "lon": -81.58981561660767,
+          "lat": 28.35757257849251,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        },
+        {
+          "score": 0.684,
+          "name": "Tree of Life Cart",
+          "lon": -81.58981561660767,
+          "lat": 28.35757257849251,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        },
+        {
+          "score": 0.684,
+          "name": "Tree of Life Cart",
+          "lon": -81.58981561660767,
+          "lat": 28.35757257849251,
+          "source": "https://openfreemap.org/",
+          "kind": "OSM vector-tile poi"
+        }
+      ]
+    },
+    {
+      "id": 234,
+      "name": "Blue Ribbon Corn Dogs",
+      "park": "BoardWalk",
+      "category": "Food",
+      "possibleMatches": []
+    }
+  ],
+  "nonPoint": [
+    {
+      "id": 19,
+      "name": "Nighttime fireworks / castle projection show (verify name)",
+      "park": "Magic Kingdom"
+    },
+    {
+      "id": 45,
+      "name": "Select table-service restaurants serve alcoholic drinks; not an EPCOT-style walk-around bar scene",
+      "park": "Magic Kingdom"
+    },
+    {
+      "id": 48,
+      "name": "Main Street second-story window tributes",
+      "park": "Magic Kingdom"
+    },
+    {
+      "id": 50,
+      "name": "Hidden Mickeys throughout park",
+      "park": "Magic Kingdom"
+    },
+    {
+      "id": 63,
+      "name": "Nighttime lagoon spectacular (verify current title)",
+      "park": "EPCOT"
+    },
+    {
+      "id": 102,
+      "name": "Germany beer stands",
+      "park": "EPCOT"
+    },
+    {
+      "id": 103,
+      "name": "Japan sake",
+      "park": "EPCOT"
+    },
+    {
+      "id": 106,
+      "name": "Seasonal holiday kitchen drinks",
+      "park": "EPCOT"
+    },
+    {
+      "id": 111,
+      "name": "Holiday storytellers throughout World Showcase",
+      "park": "EPCOT"
+    },
+    {
+      "id": 124,
+      "name": "Sunset Seasons Greetings",
+      "park": "Hollywood Studios"
+    },
+    {
+      "id": 152,
+      "name": "Aurebesh writing in Galaxy’s Edge",
+      "park": "Hollywood Studios"
+    },
+    {
+      "id": 153,
+      "name": "Droid tracks and soundscape",
+      "park": "Hollywood Studios"
+    },
+    {
+      "id": 154,
+      "name": "Toy Story Land Andy-scale details",
+      "park": "Hollywood Studios"
+    },
+    {
+      "id": 155,
+      "name": "Tower of Terror lobby props",
+      "park": "Hollywood Studios"
+    },
+    {
+      "id": 156,
+      "name": "Runaway Railway queue references",
+      "park": "Hollywood Studios"
+    },
+    {
+      "id": 163,
+      "name": "Check DinoLand and DINOSAUR replacement construction",
+      "park": "Animal Kingdom"
+    },
+    {
+      "id": 167,
+      "name": "Merry Menagerie",
+      "park": "Animal Kingdom"
+    },
+    {
+      "id": 170,
+      "name": "Wilderness Explorers",
+      "park": "Animal Kingdom"
+    },
+    {
+      "id": 192,
+      "name": "Pandora bioluminescence after sunset",
+      "park": "Animal Kingdom"
+    },
+    {
+      "id": 194,
+      "name": "Everest expedition artifacts",
+      "park": "Animal Kingdom"
+    },
+    {
+      "id": 195,
+      "name": "Walking trails and Wilderness Explorer badges",
+      "park": "Animal Kingdom"
+    },
+    {
+      "id": 226,
+      "name": "Christmas Tree Stroll",
+      "park": "Disney Springs"
+    },
+    {
+      "id": 240,
+      "name": "Crescent Lake waterfront loop",
+      "park": "BoardWalk"
+    },
+    {
+      "id": 241,
+      "name": "Friendship boats to EPCOT and Hollywood Studios",
+      "park": "BoardWalk"
+    },
+    {
+      "id": 242,
+      "name": "Walk to EPCOT International Gateway",
+      "park": "BoardWalk"
+    },
+    {
+      "id": 243,
+      "name": "Walk to Hollywood Studios",
+      "park": "BoardWalk"
+    },
+    {
+      "id": 246,
+      "name": "Beach Club, Yacht Club, Swan and Dolphin dining",
+      "park": "BoardWalk"
+    }
+  ],
+  "legacyUnverified": [
+    {
+      "id": 247,
+      "name": "Main Street Bakery",
+      "park": "Magic Kingdom"
+    }
+  ],
+  "mapped": 211,
+  "pointMapped": 210,
+  "graphNodes": 45785,
+  "graphEdges": 47944,
+  "candidateCount": 6989
+}

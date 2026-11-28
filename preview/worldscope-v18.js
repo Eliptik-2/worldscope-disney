@@ -179,9 +179,9 @@ async function renderTransfer(start,dest,plan){
  if(!alight){
   trip.kind='transfer';trip.points=[
    point('BoardWalk resort bus stop',BOARDWALK,BOARDWALK.description,'🚌'),
-   point(dest.park+' transportation area',typeof COORD==='object'?{lon:COORD[dest.park]?.[0],lat:COORD[dest.park]?.[1]}:null,'Approximate park center; correct bus unloading bay not yet mapped.','🚌'),
+   point(dest.park+' transportation area',null,'Bus unloading bay not individually mapped; follow Disney signage.','🚌'),
    point(dest.name,end,'Attraction reference point; guest entrance unverified.','🎯')];
-  trip.message='Transit stop locations at this park are not individually verified yet; schematic only.';
+  trip.message='Transit stops at this park are not individually mapped; no invented route or bus-stop pin is shown.';
   drawPins();itineraryCard();mapBounds();return;
  }
  trip.kind='bus';
@@ -191,7 +191,7 @@ async function renderTransfer(start,dest,plan){
  trip.message='Checking route geometry. Bus bay number and departure time are not live.';
  drawPins();itineraryCard();mapBounds();
  // Always provide a visible transfer CONNECTION, visually distinct from verified navigation.
- addLine('link',schematicCurve(BOARDWALK,alight),'schematic');
+ // No invented transit path: real routed road corridor or endpoints only.
  itineraryCard();
  const requests=[
   valhallaGeometry(BOARDWALK,alight,'auto').then(coords=>{
@@ -201,7 +201,7 @@ async function renderTransfer(start,dest,plan){
    trip.lines.filter(x=>x.type!=='bus').forEach(drawLine);
    trip.message='Blue road shape is an approximate drivable corridor; Disney buses can use a different road or stop.';
    itineraryCard();
-  }).catch(e=>{if(generation===revision){trip.message='Dotted blue is a schematic connection; public road routing unavailable. No actual bus path is claimed.';itineraryCard()}}),
+  }).catch(e=>{if(generation===revision){trip.message='Public road routing unavailable. Bus endpoints only; no actual bus path is claimed.';itineraryCard()}}),
   valhallaGeometry(alight,end,'pedestrian').then(coords=>{
    if(generation!==revision)return;
    addLine('walk',coords,'experimental');
