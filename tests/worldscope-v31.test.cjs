@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const handlers={},buttons={},classes=new Set(),calls=[],sources={},layers={};
+const doc={readyState:'loading',addEventListener(){},getElementById:id=>buttons[id]||null,querySelector(){return null},body:{classList:{toggle(k,v){v?classes.add(k):classes.delete(k)},add(k){classes.add(k)}}}};
+const map={easeTo(x){calls.push(x)},fitBounds(b,o){calls.push({b,o})},getContainer(){return {clientWidth:390}},isStyleLoaded(){return false},on(){}};
+const win={addEventListener(){},WorldscopeV19:{scene:'hd',changeMode(x){this.scene=x;calls.push(x)}},WorldscopeArchitecture26:{sync(){}}};
+const ctx=vm.createContext({window:win,document:doc,map,console,location:{pathname:'/preview/'},localStorage:{getItem(){return '{}'}},Event,Map});
+for(const p of ['worldscope-v23-ui.js','worldscope-v31-park.js'])vm.runInContext(fs.readFileSync(p,'utf8'),ctx);
+const api=win.WorldscopeV23;api.setVisual('aerial');assert.equal(win.WorldscopeV19.scene,'hd');assert.ok(classes.has('ws31-photo'));assert.ok(!classes.has('ws23-three-d'));
+api.setVisual('tilt');assert.equal(calls.at(-1).pitch,48);assert.equal(win.WorldscopeV19.scene,'hd');
+api.setVisual('atlas');assert.equal(win.WorldscopeV19.scene,'color');assert.ok(!classes.has('ws31-photo'));
+api.setVisual('buildings');assert.ok(classes.has('ws23-three-d'));
+api.setVisual('usgs');assert.equal(win.WorldscopeV19.scene,'satellite');
+assert.ok(win.WorldscopeParkVisual31.focusPark(false));assert.equal(calls.at(-1).o.duration,0);assert.equal(Object.keys(win.WorldscopeParkVisual31.parks).length,6);
+const html=fs.readFileSync('index.html','utf8');assert.ok(html.includes('worldscope-v31-park.js?v=31')&&html.includes('worldscope-v31-park.css?v=31'));
+const src=fs.readFileSync('worldscope-v19.js','utf8');assert.ok(src.includes('Aerials2026/ImageServer/exportImage')&&src.includes('{bbox-epsg-3857}')&&src.includes("mode==='hd'?20:16"));
+console.log('PASS map-first visual modes, county imagery URL, USGS fallback, 6 park camera bounds');

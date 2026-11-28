@@ -44,10 +44,10 @@ vm.runInNewContext(script,{window,document,map,MutationObserver:class{observe(){
 if(handlers.DOMContentLoaded)handlers.DOMContentLoaded();
 assert.equal(buildToggles,1,'default scenic view disables the blocky 3D models');
 const modes=[
- ['hd','visible','none'],
+ ['hd','visible','visible'],
  ['color','none','none'],
  ['satellite','none','visible'],
- ['hd','visible','none']
+ ['hd','visible','visible']
 ];
 for(const [name,hd,usgs]of modes){
  window.WorldscopeV19.changeMode(name);

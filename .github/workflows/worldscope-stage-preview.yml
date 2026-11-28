@@ -1,4 +1,4 @@
-name: Stage Worldscope test site
+name: Validate and stage Worldscope map preview
 on:
   push:
     branches: [development]
@@ -6,73 +6,56 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  actions: read
 concurrency:
   group: worldscope-stage-preview
   cancel-in-progress: false
 jobs:
   stage:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Download previously validated source geometry
-        uses: actions/download-artifact@v4
-        with:
-          name: worldscope-digital-twin-study
-          run-id: 45617056286
-          github-token: ${{ github.token }}
-          path: twin-data
-      - name: Package updated site
+      - name: Run map and routing regression tests
         run: |
-          cp tools/digital-twin/viewer/index.html twin-data/viewer/index.html
-          python tools/digital-twin/package_preview.py twin-data twin-preview
-          python - <<'PY'
-          import pathlib, zipfile, shutil, json
-          p=pathlib.Path('twin-preview')
-          f=p/'index.html'
-          s=f.read_text().replace('Worldscope v2.7','Worldscope v3.0').replace('Worldscope v2.6','Worldscope v3.0')
-          f.write_text(s)
-          f=p/'manifest.webmanifest'
-          m=json.loads(f.read_text());m.update(name='Worldscope Test — Disney Explorer',short_name='Worldscope Test');f.write_text(json.dumps(m))
-          a=p/'architecture'
-          with zipfile.ZipFile(a/'source-data.zip','w',zipfile.ZIP_DEFLATED) as z:
-              for d in ('source-data','processed-data'):
-                  for file in (a/d).rglob('*'):
-                      if file.is_file(): z.write(file,file.relative_to(a))
-          for d in ('source-data','processed-data'): shutil.rmtree(a/d)
-          f=a/'index.html'; s=f.read_text().replace('Overture Maps</a> · ODbL 1.0.', 'Overture Maps</a> · ODbL 1.0 · <a href="source-data.zip">Source data</a>.')
-          f.write_text(s)
-          PY
-      - name: Import geodesic shell asset
-        run: python tools/digital-twin/import_earth.py twin-preview
-      - name: Validate upgraded geometry
-        run: |
-          node --test tests/worldscope-v23.test.cjs tests/worldscope-v25.test.cjs tests/worldscope-v29.test.cjs
-      - name: Install browser testing
-        run: |
-          python -m pip install playwright
-          python -m playwright install --with-deps chromium
-      - name: Test staged website using actual geographic scenes
-        run: python tools/digital-twin/tests/test_integration.py twin-preview
-      - name: Validate imported model and polished home page
-        run: |
-          node --test tests/worldscope-v30.test.cjs
-      - name: Stage only the preview directory for publication
+          node --check worldscope-v31-park.js
+          node --test tests/worldscope-v18.test.cjs tests/worldscope-v19.test.cjs tests/worldscope-v23.test.cjs tests/worldscope-v24.test.cjs tests/worldscope-v25.test.cjs tests/worldscope-v26.test.cjs tests/worldscope-v29.test.cjs tests/worldscope-v31.test.cjs
+      - name: Prepare preview only using validated live architecture assets
         run: |
           git fetch origin main
           git worktree add --detach /tmp/worldscope-stage origin/main
-          mkdir -p /tmp/worldscope-stage/preview
-          cp -a twin-preview/. /tmp/worldscope-stage/preview/
+          p=/tmp/worldscope-stage/preview
+          for f in index.html worldscope-v19.js worldscope-v23-ui.js worldscope-v31-park.js worldscope-v31-park.css; do cp "$f" "$p/$f"; done
+          cp docs/QA_v3.1.md "$p/MAP_SOURCES.md"
+          test -s "$p/architecture/scenes/epcot.json"
+          test -s "$p/worldscope-earth-asset.js"
+      - name: Install browser tools
+        run: |
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Test packaged browser integration
+        run: python tools/digital-twin/tests/test_integration.py /tmp/worldscope-stage/preview
+      - name: Check real aerial provider and render map preview
+        run: python tools/digital-twin/tests/test_park_visual.py /tmp/worldscope-stage/preview
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: park-visual-review
+          path: park-visual-review
+          if-no-files-found: ignore
+      - name: Stage only the preview directory
+        run: |
           cd /tmp/worldscope-stage
           git add -- preview
           git diff --cached --name-only | python -c "import sys; p=sys.stdin.read().splitlines(); assert p and all(x.startswith('preview/') for x in p)"
           git config user.name 'worldscope-preview-bot'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Stage validated Worldscope v3.0 preview'
-          git push origin HEAD:refs/heads/preview-staging
+          git commit -m 'Stage validated Worldscope v3.1 park map experiment'
+          git push origin HEAD:refs/heads/preview-v31
