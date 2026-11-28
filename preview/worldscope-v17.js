@@ -232,7 +232,7 @@ function addNotesUI(){
  $('worldscope-note-post').addEventListener('click',addNote);
  $('worldscope-notes-backup').addEventListener('click',exportNotes);
  populateNotePlaces();renderNotes();
- if(!currentUser)setTimeout(openNameDialog,700);
+ // Name entry is on demand through Family notes; never obstruct the map.
 }
 function populateNotePlaces(){
  const sel=$('worldscope-note-place');if(!sel)return;
