@@ -1,0 +1,99 @@
+{
+  "magic-kingdom": {
+    "before": {
+      "volumePairs": 71,
+      "coplanarRoofPairs": 1
+    },
+    "after": {
+      "volumePairs": 0,
+      "coplanarRoofPairs": 0
+    },
+    "maskedFeatures": 63,
+    "clippedFeatures": 74,
+    "removedFeatures": 27,
+    "acceptedModels": 10,
+    "rejectedModels": [
+      {
+        "name": "TRON Lightcycle / Run",
+        "conflictsWith": [
+          "Space Mountain"
+        ]
+      }
+    ]
+  },
+  "epcot": {
+    "before": {
+      "volumePairs": 8,
+      "coplanarRoofPairs": 0
+    },
+    "after": {
+      "volumePairs": 0,
+      "coplanarRoofPairs": 0
+    },
+    "maskedFeatures": 11,
+    "clippedFeatures": 20,
+    "removedFeatures": 4,
+    "acceptedModels": 4,
+    "rejectedModels": []
+  },
+  "hollywood-studios": {
+    "before": {
+      "volumePairs": 4,
+      "coplanarRoofPairs": 8
+    },
+    "after": {
+      "volumePairs": 0,
+      "coplanarRoofPairs": 0
+    },
+    "maskedFeatures": 10,
+    "clippedFeatures": 9,
+    "removedFeatures": 10,
+    "acceptedModels": 5,
+    "rejectedModels": []
+  },
+  "animal-kingdom": {
+    "before": {
+      "volumePairs": 0,
+      "coplanarRoofPairs": 0
+    },
+    "after": {
+      "volumePairs": 0,
+      "coplanarRoofPairs": 0
+    },
+    "maskedFeatures": 6,
+    "clippedFeatures": 6,
+    "removedFeatures": 2,
+    "acceptedModels": 2,
+    "rejectedModels": []
+  },
+  "disney-springs": {
+    "before": {
+      "volumePairs": 1,
+      "coplanarRoofPairs": 0
+    },
+    "after": {
+      "volumePairs": 0,
+      "coplanarRoofPairs": 0
+    },
+    "maskedFeatures": 0,
+    "clippedFeatures": 2,
+    "removedFeatures": 0,
+    "acceptedModels": 0,
+    "rejectedModels": []
+  },
+  "boardwalk": {
+    "before": {
+      "volumePairs": 7,
+      "coplanarRoofPairs": 1
+    },
+    "after": {
+      "volumePairs": 0,
+      "coplanarRoofPairs": 0
+    },
+    "maskedFeatures": 0,
+    "clippedFeatures": 10,
+    "removedFeatures": 3,
+    "acceptedModels": 0,
+    "rejectedModels": []
+  }
+}

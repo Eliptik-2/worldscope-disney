@@ -23,7 +23,7 @@ function selectedModels(park,origin){const out=[],land=window.WorldscopeV22,ride
   const key='ride:'+r.id;let mesh=meshCache.get(key);if(!mesh){mesh=ride.buildRide(r.type,r.id+':'+r.name);meshCache.set(key,mesh)}if(mesh.detail!=='named')continue;
   out.push({...r,mesh,xy:project(r.lon,r.lat,origin),scale:1})}return out}
 function boundsFor(m){const v=m.mesh.vertices;let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(let i=0;i<v.length;i+=9){x0=Math.min(x0,v[i]*m.scale);x1=Math.max(x1,v[i]*m.scale);y0=Math.min(y0,v[i+1]*m.scale);y1=Math.max(y1,v[i+1]*m.scale)}return [m.xy[0]+x0,m.xy[1]+y0,m.xy[0]+x1,m.xy[1]+y1]}
-function combine(d,models){const masks=models.map(boundsFor),kept=[];let count=0,unknown=0,hidden=0;
+function combine(d,models){if(d.collisionCleaned===true){const allowed=new Set(d.allowedModels||[]);models=models.filter(m=>allowed.has(String(m.id)))}const masks=d.collisionCleaned===true?[]:models.map(boundsFor),kept=[];let count=0,unknown=0,hidden=d.audit?.maskedFeatures||0;
  for(const f of d.features){const [x,y]=f.center;let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
   for(let i=f.start*6;i<(f.start+f.count)*6;i+=6){x0=Math.min(x0,d.v[i]);x1=Math.max(x1,d.v[i]);y0=Math.min(y0,d.v[i+1]);y1=Math.max(y1,d.v[i+1])}
   const area=Math.max(.01,(x1-x0)*(y1-y0));const covered=masks.some(b=>{const o=Math.max(0,Math.min(x1,b[2])-Math.max(x0,b[0]))*Math.max(0,Math.min(y1,b[3])-Math.max(y0,b[1]));return o/area>.42||(x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]&&o/area>.15)});
@@ -31,7 +31,7 @@ function combine(d,models){const masks=models.map(boundsFor),kept=[];let count=0
  const v=new Float32Array((count+models.reduce((a,m)=>a+m.mesh.indices.length,0))*6);let k=0;
  for(const f of kept)for(let i=f.start*6;i<(f.start+f.count)*6;i+=6){v[k++]=d.v[i];v[k++]=d.v[i+1];v[k++]=d.v[i+2]+.04;if(f.mode==='footprint-only'){v[k++]=.87;v[k++]=.76;v[k++]=.63}else{v[k++]=Math.min(1,d.v[i+3]*.84+.15);v[k++]=Math.min(1,d.v[i+4]*.84+.13);v[k++]=Math.min(1,d.v[i+5]*.84+.10)}}
  for(const m of models){const a=m.mesh.vertices;for(const j of m.mesh.indices){const i=j*9,n=Math.max(0,-.31*a[i+3]+.43*a[i+4]+.85*a[i+5]),lit=.59+.41*n;v[k++]=m.xy[0]+a[i]*m.scale;v[k++]=m.xy[1]+a[i+1]*m.scale;v[k++]=a[i+2]*m.scale+.1;v[k++]=Math.min(1,a[i+6]*lit+.04);v[k++]=Math.min(1,a[i+7]*lit+.04);v[k++]=Math.min(1,a[i+8]*lit+.04)}}
- return {v,origin:d.origin,stats:{buildings:kept.length,models:models.length,hidden,unknown},modelNames:models.map(m=>m.name)}}
+ return {v,origin:d.origin,stats:{buildings:kept.length,models:models.length,hidden,unknown},modelNames:models.map(m=>m.name),audit:d.audit||null}}
 function multiply(A,B){const o=new Float64Array(16);for(let j=0;j<4;j++)for(let i=0;i<4;i++)for(let k=0;k<4;k++)o[j*4+i]+=Number(A[k*4+i])*Number(B[j*4+k]);return o}
 function compile(gl,type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
 function makeLayer(data){return{id:ID,type:'custom',renderingMode:'3d',data,onAdd(m,gl){
@@ -48,7 +48,7 @@ async function sync(){const m=mapRef(),park=currentPark(),id=sceneFor(park).id,t
  if(!three){desired=null;revision++;fetching=null;remove();status('Flat park map · no imagery');return}if(!m?.isStyleLoaded?.())return;
  if(loaded===park&&m.getLayer(ID))return;if(fetching===park)return;
  desired=park;fetching=park;const ticket=++revision;remove();status('Building '+park+'…');
- try{let scene=cache.get(id);if(!scene){const response=await fetch('architecture/scenes/'+id+'.json',{cache:'force-cache'});if(!response.ok)throw Error('Scene HTTP '+response.status);scene=decode(await response.json());cache.set(id,scene);if(cache.size>2)cache.delete(cache.keys().next().value)}if(ticket!==revision||desired!==park||window.WorldscopeV23?.visualMode!=='park3d')return;add(combine(scene,selectedModels(park,scene.origin)),park)}
+ try{let scene=cache.get(id);if(!scene){const response=await fetch('render-scenes/'+id+'.json?v=33',{cache:'force-cache'});if(!response.ok)throw Error('Scene HTTP '+response.status);scene=decode(await response.json());cache.set(id,scene);if(cache.size>2)cache.delete(cache.keys().next().value)}if(ticket!==revision||desired!==park||window.WorldscopeV23?.visualMode!=='park3d')return;add(combine(scene,selectedModels(park,scene.origin)),park)}
  catch(e){if(ticket!==revision)return;error=String(e.message||e);status('Building scene unavailable · flat rendered land and routes remain')}finally{if(ticket===revision)fetching=null}}
 function focusPark(animated=true){const m=mapRef();if(!m?.fitBounds)return false;const w=m.getContainer?.().clientWidth||390;try{m.fitBounds(sceneFor(currentPark()).bounds,{padding:{top:w<600?85:100,bottom:40,left:25,right:25},maxZoom:17.5,pitch:window.WorldscopeV23?.visualMode==='park3d'?52:0,bearing:0,duration:animated?650:0});sync();return true}catch{return false}}
 function focusLandmark(id){const l=window.WorldscopeV22?.catalog.find(x=>x.id===id);if(!l)return;const p=$('mappark');if(p)p.value=l.park;if(typeof go==='function')go('map');if(!mapRef()&&typeof initMap==='function')initMap();window.WorldscopeV23?.setVisual('park3d');sync();mapRef()?.flyTo({center:[l.lon,l.lat],zoom:18.2,pitch:58,bearing:-15,duration:750})}
@@ -59,4 +59,4 @@ function arrange(){const menu=$('ws27-options');if(menu){for(const [id,txt,fn] o
 function bind(){const m=mapRef();if(!m||attached===m)return;attached=m;m.on('load',()=>{focusPark(false);sync()});m.on('style.load',()=>{loaded=null;sync()});m.on('idle',()=>{if(!layer&&!fetching&&window.WorldscopeV23?.visualMode==='park3d'&&!error)sync()});m.on('moveend',()=>{if(currentPark()!==loaded)sync()});if(m.isStyleLoaded?.())sync()}
 const init=window.initMap;if(typeof init==='function')window.initMap=function(){const result=init();bind();return result};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();window.addEventListener('worldscope-ready',()=>{arrange();sync()});
-window.WorldscopeParkRender32={sync,focusPark,focusLandmark,decode,combine,selectedModels,parks,get state(){return{loaded,desired,frames,error,layerPresent:!!mapRef()?.getLayer(ID),...lastStats,modelNames:layer?.data.modelNames||[]}}};})();
+window.WorldscopeParkRender32={sync,focusPark,focusLandmark,decode,combine,selectedModels,parks,get state(){return{loaded,desired,frames,error,layerPresent:!!mapRef()?.getLayer(ID),...lastStats,modelNames:layer?.data.modelNames||[],audit:layer?.data.audit||null}}};})();
