@@ -12,7 +12,7 @@
    body.classList.toggle('worldscope-right-open',state.immersive&&state.right);
    $id('exploreMenuButton').setAttribute('aria-expanded',String(state.immersive&&state.left));
    $id('exploreDirectionsButton').setAttribute('aria-expanded',String(state.immersive&&state.right));
-   resize();setTimeout(resize,250);
+   resize();window.WorldscopeParkRender32?.sync();setTimeout(()=>{resize();window.WorldscopeParkRender32?.sync()},250);
  }
  function enter(){ if(typeof go==='function')go('map');state.immersive=true;state.left=false;state.right=false;renderSearch();update(); }
  function exit(){state.immersive=false;state.left=false;state.right=false;update()}

@@ -1,16 +1,16 @@
 {
   "magic-kingdom": {
     "before": {
-      "volumePairs": 71,
+      "volumePairs": 61,
       "coplanarRoofPairs": 1
     },
     "after": {
       "volumePairs": 0,
       "coplanarRoofPairs": 0
     },
-    "maskedFeatures": 63,
-    "clippedFeatures": 74,
-    "removedFeatures": 27,
+    "maskedFeatures": 48,
+    "clippedFeatures": 71,
+    "removedFeatures": 15,
     "acceptedModels": 10,
     "rejectedModels": [
       {
@@ -19,22 +19,179 @@
           "Space Mountain"
         ]
       }
+    ],
+    "landmarkOverrides": [
+      {
+        "id": "9e629d0f-0325-3f4f-a27b-f72e7d4fc869",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 55
+      },
+      {
+        "id": "6cd1985d-2226-3471-a639-bbd5a898061c",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 22
+      },
+      {
+        "id": "2852c350-3375-34e5-9551-4f910b41c79a",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 22
+      },
+      {
+        "id": "a40f8873-9259-329b-957c-5cfa3d2bcb0d",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 22
+      },
+      {
+        "id": "41ac50a6-0f9c-3699-8b9c-90b6d48eafbc",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 19
+      },
+      {
+        "id": "bb06b20a-3066-31d7-bd00-13449ec34f37",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 22
+      },
+      {
+        "id": "4f10d6d3-753d-385b-806e-5de7abd4c37d",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 15
+      },
+      {
+        "id": "82e53236-9467-3dca-bb16-40e33a4206cc",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 18
+      },
+      {
+        "id": "5030f189-d357-3c42-b47c-74d3ea7583f3",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 14
+      },
+      {
+        "id": "b610ab10-abf4-3ccb-83c5-03750c159237",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 24
+      },
+      {
+        "id": "6e68d410-e43d-33e4-b7e4-eb2ca518632b",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 13
+      },
+      {
+        "id": "b05cd4d7-1134-3359-89c8-09e36dad0a2c",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 22
+      },
+      {
+        "id": "36421e9b-c09f-3589-8c7d-9d8891e691ab",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 19
+      },
+      {
+        "id": "accfc748-2395-338d-adc8-93c35123ebc9",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 19
+      },
+      {
+        "id": "49ab2af0-b1e6-396e-9c4c-5c58f0c33653",
+        "name": null,
+        "action": "omit duplicate castle core mass",
+        "originalHeight": 35
+      },
+      {
+        "id": "966cea2f-75f6-4417-8f4f-f306e89ab060",
+        "name": null,
+        "action": "illustrative blue conical roof on mapped decorative tower; source height retained",
+        "originalHeight": 17.0
+      },
+      {
+        "id": "c8030273-b9da-4e59-a55d-e9351ff34ae9",
+        "name": null,
+        "action": "illustrative blue conical roof on mapped decorative tower; source height retained",
+        "originalHeight": 17.0
+      },
+      {
+        "id": "edb257cd-13b0-4c6a-b57a-32d2c28ece0d",
+        "name": null,
+        "action": "illustrative blue conical roof on mapped decorative tower; source height retained",
+        "originalHeight": 16.0
+      },
+      {
+        "id": "5f35eb6c-fab0-46bc-ae04-203ec90f95bf",
+        "name": null,
+        "action": "illustrative blue conical roof on mapped decorative tower; source height retained",
+        "originalHeight": 16.0
+      }
     ]
   },
   "epcot": {
     "before": {
-      "volumePairs": 8,
+      "volumePairs": 7,
       "coplanarRoofPairs": 0
     },
     "after": {
       "volumePairs": 0,
       "coplanarRoofPairs": 0
     },
-    "maskedFeatures": 11,
-    "clippedFeatures": 20,
-    "removedFeatures": 4,
+    "maskedFeatures": 8,
+    "clippedFeatures": 19,
+    "removedFeatures": 2,
     "acceptedModels": 4,
-    "rejectedModels": []
+    "rejectedModels": [],
+    "landmarkOverrides": [
+      {
+        "id": "0218b937-c46b-4818-ba52-978a8ca67962",
+        "name": null,
+        "action": "illustrative height cap; source height not verified",
+        "originalHeight": 36.099998474121094,
+        "renderHeight": 6.0
+      },
+      {
+        "id": "49d483fb-c099-42a3-9e65-893a7b8bfe21",
+        "name": "Project Tomorrow: Inventing the Wonders of the Future",
+        "action": "illustrative height cap; source height not verified",
+        "originalHeight": 25.0,
+        "renderHeight": 5.5
+      },
+      {
+        "id": "8ca660c2-a136-4cc4-a211-eb4eb967474e",
+        "name": null,
+        "action": "omit duplicate Spaceship Earth mass",
+        "originalHeight": 53.8
+      },
+      {
+        "id": "08c08bed-6d9d-418a-9484-e22c7b5a8614",
+        "name": "Spaceship Earth",
+        "action": "omit duplicate Spaceship Earth mass",
+        "originalHeight": 55
+      },
+      {
+        "id": "4e9fd984-4c07-4e28-bfac-fa208332ed88",
+        "name": null,
+        "action": "omit duplicate Spaceship Earth mass",
+        "originalHeight": null
+      },
+      {
+        "id": "3246a0b2-a156-4a6e-82e5-daca3dbe2da8",
+        "name": null,
+        "action": "illustrative height cap; source height not verified",
+        "originalHeight": 41.20000076293945,
+        "renderHeight": 6.0
+      }
+    ]
   },
   "hollywood-studios": {
     "before": {
@@ -49,7 +206,8 @@
     "clippedFeatures": 9,
     "removedFeatures": 10,
     "acceptedModels": 5,
-    "rejectedModels": []
+    "rejectedModels": [],
+    "landmarkOverrides": []
   },
   "animal-kingdom": {
     "before": {
@@ -64,7 +222,8 @@
     "clippedFeatures": 6,
     "removedFeatures": 2,
     "acceptedModels": 2,
-    "rejectedModels": []
+    "rejectedModels": [],
+    "landmarkOverrides": []
   },
   "disney-springs": {
     "before": {
@@ -79,7 +238,8 @@
     "clippedFeatures": 2,
     "removedFeatures": 0,
     "acceptedModels": 0,
-    "rejectedModels": []
+    "rejectedModels": [],
+    "landmarkOverrides": []
   },
   "boardwalk": {
     "before": {
@@ -94,6 +254,7 @@
     "clippedFeatures": 10,
     "removedFeatures": 3,
     "acceptedModels": 0,
-    "rejectedModels": []
+    "rejectedModels": [],
+    "landmarkOverrides": []
   }
 }
