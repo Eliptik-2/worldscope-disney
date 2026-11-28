@@ -19,22 +19,64 @@
           "Space Mountain"
         ]
       }
-    ]
+    ],
+    "landmarkOverrides": []
   },
   "epcot": {
     "before": {
-      "volumePairs": 8,
+      "volumePairs": 7,
       "coplanarRoofPairs": 0
     },
     "after": {
       "volumePairs": 0,
       "coplanarRoofPairs": 0
     },
-    "maskedFeatures": 11,
-    "clippedFeatures": 20,
-    "removedFeatures": 4,
+    "maskedFeatures": 8,
+    "clippedFeatures": 19,
+    "removedFeatures": 2,
     "acceptedModels": 4,
-    "rejectedModels": []
+    "rejectedModels": [],
+    "landmarkOverrides": [
+      {
+        "id": "0218b937-c46b-4818-ba52-978a8ca67962",
+        "name": null,
+        "action": "illustrative height cap; source height not verified",
+        "originalHeight": 36.099998474121094,
+        "renderHeight": 6.0
+      },
+      {
+        "id": "49d483fb-c099-42a3-9e65-893a7b8bfe21",
+        "name": "Project Tomorrow: Inventing the Wonders of the Future",
+        "action": "illustrative height cap; source height not verified",
+        "originalHeight": 25.0,
+        "renderHeight": 9.0
+      },
+      {
+        "id": "8ca660c2-a136-4cc4-a211-eb4eb967474e",
+        "name": null,
+        "action": "omit duplicate Spaceship Earth mass",
+        "originalHeight": 53.8
+      },
+      {
+        "id": "08c08bed-6d9d-418a-9484-e22c7b5a8614",
+        "name": "Spaceship Earth",
+        "action": "omit duplicate Spaceship Earth mass",
+        "originalHeight": 55
+      },
+      {
+        "id": "4e9fd984-4c07-4e28-bfac-fa208332ed88",
+        "name": null,
+        "action": "omit duplicate Spaceship Earth mass",
+        "originalHeight": null
+      },
+      {
+        "id": "3246a0b2-a156-4a6e-82e5-daca3dbe2da8",
+        "name": null,
+        "action": "illustrative height cap; source height not verified",
+        "originalHeight": 41.20000076293945,
+        "renderHeight": 6.0
+      }
+    ]
   },
   "hollywood-studios": {
     "before": {
@@ -49,7 +91,8 @@
     "clippedFeatures": 9,
     "removedFeatures": 10,
     "acceptedModels": 5,
-    "rejectedModels": []
+    "rejectedModels": [],
+    "landmarkOverrides": []
   },
   "animal-kingdom": {
     "before": {
@@ -64,7 +107,8 @@
     "clippedFeatures": 6,
     "removedFeatures": 2,
     "acceptedModels": 2,
-    "rejectedModels": []
+    "rejectedModels": [],
+    "landmarkOverrides": []
   },
   "disney-springs": {
     "before": {
@@ -79,7 +123,8 @@
     "clippedFeatures": 2,
     "removedFeatures": 0,
     "acceptedModels": 0,
-    "rejectedModels": []
+    "rejectedModels": [],
+    "landmarkOverrides": []
   },
   "boardwalk": {
     "before": {
@@ -94,6 +139,7 @@
     "clippedFeatures": 10,
     "removedFeatures": 3,
     "acceptedModels": 0,
-    "rejectedModels": []
+    "rejectedModels": [],
+    "landmarkOverrides": []
   }
 }

@@ -137,6 +137,7 @@ window.setMapMode=function(mode){
  if(map.isStyleLoaded?.())ensure3dBuildings();
 };
 window.worldscopeToggleBuildings=function(){
+ if(window.WorldscopeV23?.setVisual)return window.WorldscopeV23.setVisual(window.WorldscopeV23.visualMode==='park3d'?'atlas':'park3d');
  buildingsEnabled=false;
  if(typeof show3dBuildings!=='undefined')show3dBuildings=false;
  if(typeof pitch3d!=='undefined')pitch3d=false;
@@ -147,7 +148,7 @@ window.changePitch=window.worldscopeToggleBuildings;
 window.loadBuildings=window.worldscopeToggleBuildings;
 function addModes(){
  const box=$('mapModes');if(!box)return;
- box.replaceChildren();
+ box.replaceChildren();if(window.WorldscopeParkStyle32){box.hidden=true;return;}
  [['color','🎨 Color'],['satellite','🛰 USGS'],['hd','📷 HD Aerial']].forEach(([mode,label])=>{
   const b=element('button',{type:'button','data-mode':mode},label);
   b.addEventListener('click',()=>window.setMapMode(mode));

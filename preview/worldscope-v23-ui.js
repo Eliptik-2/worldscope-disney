@@ -26,7 +26,7 @@
   visualMode=mode;
   document.body.classList.toggle('ws23-three-d',mode==='park3d');
   document.body.classList.remove('ws31-photo');
-  if(typeof pitch3d!=='undefined')pitch3d=mode==='park3d';
+  if(typeof pitch3d!=='undefined')pitch3d=mode==='park3d';const pt=$('pitchtoggle');if(pt)pt.textContent=mode==='park3d'?'3D Park':'Park Map';
   if(typeof mapMode!=='undefined')mapMode='color';
   if(typeof map!=='undefined'&&map)try{map.easeTo({pitch:mode==='park3d'?52:0,duration:350})}catch{}
   for(const [id,m] of [['ws23-map2d','atlas'],['ws23-map3d','park3d']]){const b=$(id);if(b)b.setAttribute('aria-pressed',String(mode===m))}

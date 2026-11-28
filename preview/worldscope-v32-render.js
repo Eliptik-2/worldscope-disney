@@ -10,7 +10,7 @@ const $=id=>document.getElementById(id),ID='worldscope-v32-scene',parks={
 const sceneFor=p=>parks[p]||parks.EPCOT,currentPark=()=>$('mappark')?.value||'EPCOT',mapRef=()=>typeof map!=='undefined'?map:null;
 const named=/seven dwarfs|big thunder|haunted mansion|pirates of the caribbean|peter pan|small world|guardians of the galaxy|frozen ever after|ratatouille|rise of the resistance|millennium falcon|slinky dog|runaway railway/i;
 let attached=null,layer=null,desired=null,loaded=null,revision=0,fetching=null,error='',labels=true,cache=new Map(),meshCache=new Map(),lastStats={buildings:0,models:0,hidden:0,unknown:0},frames=0;
-function status(s){const e=$('ws32-scene-status');if(e)e.textContent=s}
+function status(s){const e=$('ws32-scene-status');if(e)e.textContent=s;const live=$('ws34-live');if(live)live.textContent=s}
 function project(lon,lat,origin){return [(lon-origin[0])*111319.49*Math.cos(origin[1]*Math.PI/180),(lat-origin[1])*111319.49]}
 function decode(d){if(d?.version!==1||d.fixture!==false||!Array.isArray(d.origin)||d.origin.length!==2||!d.origin.every(Number.isFinite)||!Array.isArray(d.features)||!d.features.length||!Number.isInteger(d.vertexCount)||d.vertexCount<3||d.vertexCount>1500000||d.vertexCount%3)throw Error('Invalid building scene');
  const raw=Uint8Array.from(atob(d.vertices),c=>c.charCodeAt(0));if(raw.length!==d.vertexCount*24)throw Error('Building buffer length mismatch');
@@ -41,22 +41,42 @@ function makeLayer(data){return{id:ID,type:'custom',renderingMode:'3d',data,onAd
  const c=maplibregl.MercatorCoordinate.fromLngLat(data.origin,0),s=c.meterInMercatorCoordinateUnits();this.model=new Float64Array([s,0,0,0,0,-s,0,0,0,0,s,0,c.x,c.y,c.z,1]);
  },render(gl,arg){const p=Array.isArray(arg)||ArrayBuffer.isView(arg)?arg:arg?.defaultProjectionData?.mainMatrix;if(!p||p.length!==16||!this.program)return;gl.useProgram(this.program);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(this.matrix,false,new Float32Array(multiply(p,this.model)));gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.enableVertexAttribArray(this.pos);gl.vertexAttribPointer(this.pos,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(this.rgb);gl.vertexAttribPointer(this.rgb,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,data.v.length/6);frames++},
  onRemove(m,gl){if(this.buffer)gl.deleteBuffer(this.buffer);if(this.program)gl.deleteProgram(this.program);this.program=null;this.buffer=null}}}
+let styleReady=false,pending=null,retryTimer=null,holdCameraUntil=0;
 function remove(){const m=mapRef();if(m?.getLayer(ID))try{m.removeLayer(ID)}catch{}layer=null;loaded=null}
 function elevateRoutes(){const m=mapRef();if(!m?.getStyle)return;for(const l of m.getStyle()?.layers||[]){if(/^(worldscope-route-|worldscope-v18-(?:link|bus|walk)-|ws24-waypoint)/.test(l.id))try{m.moveLayer(l.id)}catch{}}}
-function add(data,park){const m=mapRef();if(!m?.isStyleLoaded?.())return false;remove();layer=makeLayer(data);try{const before=m.getStyle().layers.find(l=>l.type==='symbol')?.id;m.addLayer(layer,before);loaded=park;lastStats=data.stats;error='';status(data.stats.buildings+' mapped structures · '+data.stats.models+' landmark / ride models · '+data.stats.unknown+' unknown heights shown flat');elevateRoutes();m.triggerRepaint();return true}catch(e){error=String(e.message||e);remove();status('3D rendering unavailable · flat park map remains usable');return false}}
-async function sync(){const m=mapRef(),park=currentPark(),id=sceneFor(park).id,three=window.WorldscopeV23?.visualMode==='park3d';
- if(!three){desired=null;revision++;fetching=null;remove();status('Flat park map · no imagery');return}if(!m?.isStyleLoaded?.())return;
- if(loaded===park&&m.getLayer(ID))return;if(fetching===park)return;
- desired=park;fetching=park;const ticket=++revision;remove();status('Building '+park+'…');
- try{let scene=cache.get(id);if(!scene){const response=await fetch('render-scenes/'+id+'.json?v=33',{cache:'force-cache'});if(!response.ok)throw Error('Scene HTTP '+response.status);scene=decode(await response.json());cache.set(id,scene);if(cache.size>2)cache.delete(cache.keys().next().value)}if(ticket!==revision||desired!==park||window.WorldscopeV23?.visualMode!=='park3d')return;add(combine(scene,selectedModels(park,scene.origin)),park)}
- catch(e){if(ticket!==revision)return;error=String(e.message||e);status('Building scene unavailable · flat rendered land and routes remain')}finally{if(ticket===revision)fetching=null}}
-function focusPark(animated=true){const m=mapRef();if(!m?.fitBounds)return false;const w=m.getContainer?.().clientWidth||390;try{m.fitBounds(sceneFor(currentPark()).bounds,{padding:{top:w<600?85:100,bottom:40,left:25,right:25},maxZoom:17.5,pitch:window.WorldscopeV23?.visualMode==='park3d'?52:0,bearing:0,duration:animated?650:0});sync();return true}catch{return false}}
-function focusLandmark(id){const l=window.WorldscopeV22?.catalog.find(x=>x.id===id);if(!l)return;const p=$('mappark');if(p)p.value=l.park;if(typeof go==='function')go('map');if(!mapRef()&&typeof initMap==='function')initMap();window.WorldscopeV23?.setVisual('park3d');sync();mapRef()?.flyTo({center:[l.lon,l.lat],zoom:18.2,pitch:58,bearing:-15,duration:750})}
+function add(data,park){const m=mapRef();if(!m||!styleReady)return false;
+ try{remove();layer=makeLayer(data);const before=m.getStyle().layers.find(l=>l.type==='symbol')?.id;m.addLayer(layer,before);if(!m.getLayer(ID))throw Error('Layer not installed');loaded=park;lastStats=data.stats;error='';pending=null;status(park+' · 3D ready · '+data.stats.models+' landmark / ride models');elevateRoutes();m.triggerRepaint();return true}catch(e){error=String(e.message||e);remove();status('3D pending · retrying after map loads');return false}}
+function retry(){if(retryTimer)return;retryTimer=setTimeout(()=>{retryTimer=null;sync()},450)}
+async function sync(){
+ const m=mapRef(),park=currentPark(),id=sceneFor(park).id,three=window.WorldscopeV23?.visualMode==='park3d';
+ if(!three){desired=null;revision++;fetching=null;pending=null;remove();status('Flat park map · no imagery');return}
+ if(!m||!styleReady)return;
+ if(loaded===park&&m.getLayer(ID))return;
+ if(pending?.park===park){if(!add(pending.data,park))retry();return}
+ if(fetching===park)return;
+ desired=park;fetching=park;const ticket=++revision;pending=null;error='';status('Loading '+park+' 3D…');
+ try{let scene=cache.get(id);if(!scene){const response=await fetch('render-scenes/'+id+'.json?v=34',{cache:'force-cache'});if(!response.ok)throw Error('Scene HTTP '+response.status);scene=decode(await response.json());cache.set(id,scene);if(cache.size>3)cache.delete(cache.keys().next().value)}
+  if(ticket!==revision||currentPark()!==park||window.WorldscopeV23?.visualMode!=='park3d')return;
+  const data=combine(scene,selectedModels(park,scene.origin));pending={park,data};if(!add(data,park))retry();
+ }catch(e){if(ticket!==revision)return;error=String(e.message||e);status('3D scene unavailable · tap Retry 3D');}
+ finally{if(ticket===revision)fetching=null}
+}
+function choosePark(p){const el=$('mappark');if(el&&parks[p])el.value=p;holdCameraUntil=Date.now()+1800}
+function inferPark(){if(Date.now()<holdCameraUntil)return;const c=mapRef()?.getCenter?.();if(!c)return;const inside=Object.entries(parks).filter(([p,{bounds:b}])=>c.lng>=b[0][0]&&c.lng<=b[1][0]&&c.lat>=b[0][1]&&c.lat<=b[1][1]);if(inside.length===1&&inside[0][0]!==currentPark()){$('mappark').value=inside[0][0];sync()}}
+function focusPark(animated=true,p){if(p)choosePark(p);else holdCameraUntil=Date.now()+1800;const m=mapRef();if(!m?.fitBounds)return false;const w=m.getContainer?.().clientWidth||390;try{m.fitBounds(sceneFor(currentPark()).bounds,{padding:{top:w<600?85:100,bottom:40,left:25,right:25},maxZoom:17.5,pitch:window.WorldscopeV23?.visualMode==='park3d'?52:0,bearing:0,duration:animated?650:0});sync();return true}catch{return false}}
+function focusLandmark(id){const l=window.WorldscopeV22?.catalog.find(x=>x.id===id);if(!l)return;choosePark(l.park);if(typeof go==='function')go('map');if(!mapRef()&&typeof initMap==='function')initMap();window.WorldscopeV23?.setVisual('park3d');sync();mapRef()?.flyTo({center:[l.lon,l.lat],zoom:18.2,pitch:52,bearing:0,duration:750})}
 function toggleLabels(){labels=!labels;const m=mapRef();for(const l of m?.getStyle()?.layers||[]){if(l.type==='symbol')try{m.setLayoutProperty(l.id,'visibility',labels?'visible':'none')}catch{}}const b=$('ws32-labels');if(b)b.textContent='Map labels: '+(labels?'ON':'OFF')}
 function arrange(){const menu=$('ws27-options');if(menu){for(const [id,txt,fn] of [['ws32-fit','Fit current park',()=>focusPark(true)],['ws32-labels','Map labels: ON',toggleLabels],['ws32-directions','Directions',()=>{menu.open=false;if(window.WorldscopeExplore?.enter&&!document.body.classList.contains('worldscope-immersive'))window.WorldscopeExplore.enter();window.WorldscopeExplore?.toggleRight(true);$('routepanel')?.scrollIntoView({block:'nearest'})}]]){
  if($(id))continue;const b=document.createElement('button');b.id=id;b.type='button';b.className='btn secondary';b.textContent=txt;b.addEventListener('click',fn);menu.append(b)}
- if(!$('ws32-scene-status')){const e=document.createElement('small');e.id='ws32-scene-status';e.setAttribute('role','status');e.textContent='Rendered park · no imagery';menu.append(e)}}bind()}
-function bind(){const m=mapRef();if(!m||attached===m)return;attached=m;m.on('load',()=>{focusPark(false);sync()});m.on('style.load',()=>{loaded=null;sync()});m.on('idle',()=>{if(!layer&&!fetching&&window.WorldscopeV23?.visualMode==='park3d'&&!error)sync()});m.on('moveend',()=>{if(currentPark()!==loaded)sync()});if(m.isStyleLoaded?.())sync()}
+ if(!$('ws34-live')){const n=document.createElement('div');n.id='ws34-live';n.setAttribute('role','status');n.textContent='3D scene loading…';document.querySelector('#map .mapwrap')?.append(n)}if(!$('ws34-retry')){const b=document.createElement('button');b.id='ws34-retry';b.textContent='Retry 3D';b.onclick=()=>{error='';window.WorldscopeV23?.setVisual('park3d');sync()};menu.append(b)}if(!$('ws32-scene-status')){const e=document.createElement('small');e.id='ws32-scene-status';e.setAttribute('role','status');e.textContent='Rendered park · no imagery';menu.append(e)}}bind()}
+function bind(){const m=mapRef();if(!m||attached===m)return;attached=m;styleReady=!!m.isStyleLoaded?.();
+ m.on('load',()=>{styleReady=true;if(!loaded&&!fetching)focusPark(false);sync()});
+ m.on('style.load',()=>{styleReady=true;loaded=null;sync()});
+ m.on('idle',()=>{if(styleReady&&window.WorldscopeV23?.visualMode==='park3d'&&(!layer||!m.getLayer(ID))&&!fetching&&!error)sync()});
+ m.on('moveend',()=>{inferPark();sync()});m.on('resize',()=>sync());
+ m.on('webglcontextrestored',()=>{layer=null;loaded=null;styleReady=true;sync()});
+ if(styleReady)sync()
+}
 const init=window.initMap;if(typeof init==='function')window.initMap=function(){const result=init();bind();return result};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();window.addEventListener('worldscope-ready',()=>{arrange();sync()});
-window.WorldscopeParkRender32={sync,focusPark,focusLandmark,decode,combine,selectedModels,parks,get state(){return{loaded,desired,frames,error,layerPresent:!!mapRef()?.getLayer(ID),...lastStats,modelNames:layer?.data.modelNames||[],audit:layer?.data.audit||null}}};})();
+window.WorldscopeParkRender32={sync,focusPark,focusLandmark,choosePark,decode,combine,selectedModels,parks,get state(){return{loaded,desired,frames,error,layerPresent:!!mapRef()?.getLayer(ID),...lastStats,modelNames:layer?.data.modelNames||[],audit:layer?.data.audit||null}}};})();
