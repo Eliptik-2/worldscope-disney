@@ -21,9 +21,9 @@ function arrange(){
  for(const id of ['ws26-footprint-toggle','ws25-open','ws24-landmarks','ws26-coverage']){
   const child=$(id);if(child&&child.parentElement!==menu)menu.append(child);
  }
- const studio=$('ws25-open');if(studio)studio.textContent='Ride & shop concept gallery';
+ const studio=$('ws25-open');if(studio)studio.textContent='3D landmark & attraction gallery';
  const landmark=$('ws24-landmarks');if(landmark){
-  const label=landmark.querySelector('summary');if(label)label.textContent='Illustrative landmarks';
+  const label=landmark.querySelector('summary');if(label)label.textContent='Detailed landmarks on map';
  }
  const chooser=$('worldscope-v21-landmark');
  if(chooser&&!chooser.dataset.ws27Bound){

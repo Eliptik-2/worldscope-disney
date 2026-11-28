@@ -2,7 +2,7 @@ name: Stage Worldscope test site
 on:
   push:
     branches: [development]
-    paths: ['.github/workflows/worldscope-stage-preview.yml', 'worldscope-v23-models.js', 'worldscope-v25-rides.js']
+    paths: ['.github/workflows/worldscope-stage-preview.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -36,7 +36,7 @@ jobs:
           import pathlib, zipfile, shutil, json
           p=pathlib.Path('twin-preview')
           f=p/'index.html'
-          s=f.read_text().replace('Worldscope v2.7','Worldscope v2.9').replace('Worldscope v2.6','Worldscope v2.9')
+          s=f.read_text().replace('Worldscope v2.7','Worldscope v3.0').replace('Worldscope v2.6','Worldscope v3.0')
           f.write_text(s)
           f=p/'manifest.webmanifest'
           m=json.loads(f.read_text());m.update(name='Worldscope Test — Disney Explorer',short_name='Worldscope Test');f.write_text(json.dumps(m))
@@ -49,6 +49,8 @@ jobs:
           f=a/'index.html'; s=f.read_text().replace('Overture Maps</a> · ODbL 1.0.', 'Overture Maps</a> · ODbL 1.0 · <a href="source-data.zip">Source data</a>.')
           f.write_text(s)
           PY
+      - name: Import geodesic shell asset
+        run: python tools/digital-twin/import_earth.py twin-preview
       - name: Validate upgraded geometry
         run: |
           node --test tests/worldscope-v23.test.cjs tests/worldscope-v25.test.cjs tests/worldscope-v29.test.cjs
@@ -58,6 +60,9 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Test staged website using actual geographic scenes
         run: python tools/digital-twin/tests/test_integration.py twin-preview
+      - name: Validate imported model and polished home page
+        run: |
+          node --test tests/worldscope-v30.test.cjs
       - name: Stage only the preview directory for publication
         run: |
           git fetch origin main
@@ -69,5 +74,5 @@ jobs:
           git diff --cached --name-only | python -c "import sys; p=sys.stdin.read().splitlines(); assert p and all(x.startswith('preview/') for x in p)"
           git config user.name 'worldscope-preview-bot'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Stage validated Worldscope v2.9 preview'
+          git commit -m 'Stage validated Worldscope v3.0 preview'
           git push origin HEAD:refs/heads/preview-staging
