@@ -1,0 +1,260 @@
+{
+  "nonPlace": [
+    19,
+    45,
+    48,
+    50,
+    63,
+    102,
+    103,
+    106,
+    111,
+    124,
+    152,
+    153,
+    154,
+    155,
+    156,
+    163,
+    167,
+    170,
+    192,
+    194,
+    195,
+    226,
+    240,
+    241,
+    242,
+    243,
+    246
+  ],
+  "aliases": {
+    "7": [
+      "Jungle Cruise",
+      "Jingle Cruise"
+    ],
+    "10": [
+      "Under the Sea ~ Journey of the Little Mermaid",
+      "Under the Sea - Journey of the Little Mermaid"
+    ],
+    "13": [
+      "Buzz Lightyear's Space Ranger Spin"
+    ],
+    "14": [
+      "Tomorrowland Transit Authority PeopleMover"
+    ],
+    "15": [
+      "Walt Disney World Railroad Main Street Station",
+      "Main Street Station"
+    ],
+    "20": [
+      "Walt Disney's Enchanted Tiki Room"
+    ],
+    "21": [
+      "Country Bear Musical Jamboree",
+      "Country Bear Jamboree"
+    ],
+    "32": [
+      "Plaza del Sol Caribe Bazaar"
+    ],
+    "33": [
+      "Be Our Guest Restaurant"
+    ],
+    "37": [
+      "Jungle Navigation Co. LTD Skipper Canteen"
+    ],
+    "39": [
+      "Pecos Bill Tall Tale Inn and Cafe"
+    ],
+    "40": [
+      "Cosmic Ray's Starlight Café"
+    ],
+    "54": [
+      "Soarin' Around the World",
+      "Soarin'"
+    ],
+    "57": [
+      "The Seas with Nemo & Friends"
+    ],
+    "61": [
+      "Gran Fiesta Tour Starring The Three Caballeros"
+    ],
+    "62": [
+      "America Gardens Theatre"
+    ],
+    "71": [
+      "Plaza de los Amigos"
+    ],
+    "72": [
+      "The Fjording"
+    ],
+    "74": [
+      "Mitsukoshi Department Store",
+      "Mitsukoshi"
+    ],
+    "76": [
+      "La Bottega Italiana"
+    ],
+    "77": [
+      "Souk-al-Magreb",
+      "Souk Al Magreb"
+    ],
+    "80": [
+      "Space 220 Restaurant"
+    ],
+    "84": [
+      "San Angel Inn Restaurante"
+    ],
+    "85": [
+      "La Cantina de San Angel"
+    ],
+    "86": [
+      "Kringla Bakeri Og Kafe"
+    ],
+    "87": [
+      "Nine Dragons Restaurant"
+    ],
+    "88": [
+      "Biergarten Restaurant"
+    ],
+    "89": [
+      "Via Napoli Ristorante e Pizzeria"
+    ],
+    "90": [
+      "Tutto Italia Ristorante"
+    ],
+    "96": [
+      "Chefs de France"
+    ],
+    "97": [
+      "Le Cellier Steakhouse"
+    ],
+    "98": [
+      "Rose & Crown Dining Room",
+      "Rose & Crown Pub"
+    ],
+    "101": [
+      "Tutto Gusto Wine Cellar"
+    ],
+    "104": [
+      "Les Vins des Chefs de France"
+    ],
+    "105": [
+      "Rose & Crown Pub",
+      "Rose & Crown Dining Room"
+    ],
+    "107": [
+      "Mitsukoshi Department Store",
+      "Mitsukoshi"
+    ],
+    "108": [
+      "Mexico Pavilion",
+      "Mexico"
+    ],
+    "109": [
+      "Morocco Pavilion",
+      "Morocco"
+    ],
+    "110": [
+      "Journey Into Imagination With Figment"
+    ],
+    "118": [
+      "Rock 'n' Roller Coaster",
+      "Rock 'n' Roller Coaster Starring Aerosmith",
+      "Rock 'n' Roller Coaster Starring The Muppets"
+    ],
+    "121": [
+      "Indiana Jones Epic Stunt Spectacular"
+    ],
+    "122": [
+      "Beauty and the Beast Live on Stage"
+    ],
+    "123": [
+      "For the First Time in Forever: A Frozen Sing-Along Celebration"
+    ],
+    "139": [
+      "Docking Bay 7 Food and Cargo"
+    ],
+    "143": [
+      "The Hollywood Brown Derby"
+    ],
+    "144": [
+      "Roundup Rodeo BBQ"
+    ],
+    "150": [
+      "The Hollywood Brown Derby Lounge",
+      "The Hollywood Brown Derby"
+    ],
+    "164": [
+      "Festival of the Lion King"
+    ],
+    "165": [
+      "Finding Nemo: The Big Blue… and Beyond!",
+      "Finding Nemo - The Musical"
+    ],
+    "166": [
+      "Feathered Friends in Flight"
+    ],
+    "179": [
+      "Satu'li Canteen"
+    ],
+    "185": [
+      "Yak & Yeti Restaurant"
+    ],
+    "191": [
+      "Yak & Yeti Restaurant"
+    ],
+    "198": [
+      "Disney's Pin Traders"
+    ],
+    "204": [
+      "kate spade new york"
+    ],
+    "208": [
+      "Tren-D"
+    ],
+    "210": [
+      "Chef Art Smith's Homecomin'"
+    ],
+    "227": [
+      "Aerophile",
+      "Aerophile - The World Leader in Balloon Flight"
+    ],
+    "228": [
+      "Vintage Amphicar Tours",
+      "The BOATHOUSE"
+    ],
+    "229": [
+      "Drawn to Life",
+      "Cirque du Soleil"
+    ],
+    "230": [
+      "AMC Disney Springs 24"
+    ],
+    "233": [
+      "The Cake Bake Shop by Gwendolyn Rogers"
+    ],
+    "235": [
+      "Pizza Window",
+      "BoardWalk Pizza Window"
+    ],
+    "238": [
+      "BoardWalk Joe's Marvelous Margaritas"
+    ],
+    "239": [
+      "Hurly Burly",
+      "Hurly-Burly"
+    ]
+  },
+  "areaRefs": {
+    "46": 5,
+    "47": null,
+    "49": null,
+    "107": 74,
+    "108": 61,
+    "109": null,
+    "110": 58,
+    "193": null,
+    "228": 209
+  }
+}

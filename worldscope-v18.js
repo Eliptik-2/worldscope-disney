@@ -191,7 +191,7 @@ async function renderTransfer(start,dest,plan){
  trip.message='Checking route geometry. Bus bay number and departure time are not live.';
  drawPins();itineraryCard();mapBounds();
  // Always provide a visible transfer CONNECTION, visually distinct from verified navigation.
- addLine('link',schematicCurve(BOARDWALK,alight),'schematic');
+ // No invented transit path: real routed road corridor or endpoints only.
  itineraryCard();
  const requests=[
   valhallaGeometry(BOARDWALK,alight,'auto').then(coords=>{
@@ -201,7 +201,7 @@ async function renderTransfer(start,dest,plan){
    trip.lines.filter(x=>x.type!=='bus').forEach(drawLine);
    trip.message='Blue road shape is an approximate drivable corridor; Disney buses can use a different road or stop.';
    itineraryCard();
-  }).catch(e=>{if(generation===revision){trip.message='Dotted blue is a schematic connection; public road routing unavailable. No actual bus path is claimed.';itineraryCard()}}),
+  }).catch(e=>{if(generation===revision){trip.message='Public road routing unavailable. Bus endpoints only; no actual bus path is claimed.';itineraryCard()}}),
   valhallaGeometry(alight,end,'pedestrian').then(coords=>{
    if(generation!==revision)return;
    addLine('walk',coords,'experimental');

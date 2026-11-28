@@ -57,7 +57,7 @@ function addPicker(){
  target.textContent='Or choose any destination above.';
  park.addEventListener('change',()=>{routePark=park.value;populateDestinations()});
  search.addEventListener('input',()=>{routeQuery=search.value.trim().toLowerCase();populateDestinations()});
- sel.addEventListener('change',()=>pickDestination(sel.value));
+ sel.addEventListener('change',()=>window.worldscopePickDestination(sel.value));
  populateDestinations();
 }
 const oldOriginOptions=window.initRouteOriginOptions;
