@@ -1,0 +1,44 @@
+name: Validate exact selected-place popup
+on:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/worldscope-popup-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Package existing preview with isolated popup patch
+        run: |
+          git fetch origin main
+          git worktree add --detach /tmp/ws-popup origin/main
+          cp tools/digital-twin/popup-preview.html /tmp/ws-popup/preview/index.html
+      - name: Verify actual selected marker on phone-size and desktop browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python tools/digital-twin/tests/test_popup.py /tmp/ws-popup/preview
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: popup-review
+          path: popup-review
+          if-no-files-found: ignore
+      - name: Stage isolated preview fix
+        run: |
+          cd /tmp/ws-popup
+          git add preview/index.html
+          git diff --cached --name-only | grep -x preview/index.html
+          git config user.name 'worldscope-preview-bot'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Verify readable selected marker popup on expanded map'
+          git push origin HEAD:refs/heads/preview-popup-3502
