@@ -1,4 +1,4 @@
-name: Validate and stage Worldscope navigation v3.5
+name: Validate and stage Worldscope navigation v3.5 (corrected route test)
 on:
   push:
     branches: [development]
@@ -28,6 +28,8 @@ jobs:
           node --check worldscope-v32-style.js
           node --check worldscope-v32-render.js
           node --check worldscope-v23-ui.js
+          node --check worldscope-v35-nav.js
+          python -m py_compile tools/digital-twin/enrich_navigation.py tools/digital-twin/tests/test_navigation35.py
           node --test tests/worldscope-v18.test.cjs tests/worldscope-v23.test.cjs tests/worldscope-v24.test.cjs tests/worldscope-v25.test.cjs tests/worldscope-v26.test.cjs tests/worldscope-v29.test.cjs tests/worldscope-v32.test.cjs
       - name: Prepare preview only using validated live architecture assets
         run: |

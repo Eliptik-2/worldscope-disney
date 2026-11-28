@@ -44,6 +44,8 @@ try:
   for view in ['overview','directory','secrets','events','saved','settings']:
    page.evaluate('(v)=>go(v)',view);assert page.locator('#'+view).is_visible()
   page.evaluate("toggleFav('2');go('saved')");assert page.locator('#savedcards .card').count()>=1
+  page.locator('[data-view="notes"]').click();assert page.locator('#notes').is_visible()
+  page.locator('#worldscope-name-edit').click();page.locator('#worldscope-name-input').fill('QA test');page.locator('#worldscope-name-save').click();page.locator('#worldscope-note-text').fill('Local QA note');page.locator('#worldscope-note-post').click();assert page.locator('#worldscope-notes-list').inner_text().find('Local QA note')>=0
   page.evaluate("go('map');WorldscopeExplore.exit()")
   page.close()
   # Real browser with deterministic provider response tests route UI and rejection separately from live requests.

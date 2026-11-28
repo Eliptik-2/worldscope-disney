@@ -1,7 +1,7 @@
 /* v3.5: one canonical TO selection, preserved FROM, cancellable route calculation. */
 (function(){'use strict';
 const $=id=>document.getElementById(id),entry=id=>items.find(e=>String(e.id)===String(id)),located=e=>!!e&&validCoords(e)&&e.navigationKind!=='area';
-let selectedId='',selectedPlace=null,revision=0,lookup=null,controller=null,autoTimer=null,graphPromise=null,last=null,routePending=null,rendering=false;
+let selectedId='',selectedPlace=null,revision=0,lookup=null,controller=null,autoTimer=null,graphPromise=null,last=null,routePending=null,rendering=false,settingDestination=false;
 const nativeFind=window.findEntry,nativeClear=window.clearRoute,nativeSet=window.setRouteDestination,nativeRender=window.renderRouteLine,nativeStart=window.routeStartChanged;
 const travelMode=()=>$('routestart')?.value||'boardwalk';
 const storageKey=(location.pathname.includes('/preview/')?'worldscope-preview-':'worldscope-')+'navigation-start-v35';
@@ -18,7 +18,7 @@ function syncTo(e){
 }
 function showPanel(){if(window.WorldscopeExplore?.enter){if(!document.body.classList.contains('worldscope-immersive'))window.WorldscopeExplore.enter();window.WorldscopeExplore.toggleRight(true)}else $('routepanel')?.scrollIntoView({block:'start'})}
 function schedule(){clearTimeout(autoTimer);autoTimer=setTimeout(()=>{if(selectedPlace&&routeDestination&&travelMode()!=='gps')void plan()},180)}
-function installSelection(e){syncTo(e);if(located(e)){showLocation(e,e.lon,e.lat,e.geo_precision||'Mapped feature');syncTo(e);return true}routeDestination=null;return false}
+function installSelection(e){syncTo(e);if(located(e)){settingDestination=true;try{showLocation(e,e.lon,e.lat,e.geo_precision||'Mapped feature')}finally{settingDestination=false}syncTo(e);return true}routeDestination=null;return false}
 function isSame(a,b){return String(a?.id??'')===String(b?.id??'')&&a?.name===b?.name}
 function matches(p,e){const b=boundsByPark[e.park];return b&&Number.isFinite(Number(p.lon))&&Number.isFinite(Number(p.lat))&&matchesPark(p,e.park)}
 function cleanName(s){return String(s).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/\s*\(verify[^)]*\)/g,'').replace(/[^a-z0-9]/g,'')}
@@ -42,7 +42,7 @@ async function resolve(e,ticket){
  return false
 }
 async function select(id,{open=true,auto=true}={}){
- const e=entry(id);if(!e)return false;cancel();nativeClear(false);routeDestination=null;last=null;const ticket=revision;
+ const e=entry(id);if(!e)return false;cancel();nativeClear(false);$('routebutton').disabled=false;routeDestination=null;last=null;const ticket=revision;
  // Reset stale legacy filters; pinned selected option survives later filter changes.
  if(window.WorldscopeDirections22?.chooseCategory)window.WorldscopeDirections22.chooseCategory('all');
  go('map');$('mappark').value=e.park;window.WorldscopeParkRender32?.choosePark(e.park);syncTo(e);
@@ -58,7 +58,7 @@ function graphRoute(g,start,dest){
  if(!g?.nodes?.length||!g.edges?.length)return null;
  const ns=g.nodes,n=ns.length,adj=Array.from({length:n},()=>[]);
  for(const [a,b] of g.edges){if(!ns[a]||!ns[b])continue;const w=meters({lon:ns[a][0],lat:ns[a][1]},{lon:ns[b][0],lat:ns[b][1]});if(w>0&&w<400){adj[a].push([b,w]);adj[b].push([a,w])}}
- function nearest(p){return ns.map((q,i)=>[i,meters(p,{lon:q[0],lat:q[1]})]).filter(([i,d])=>d<=115&&adj[i].length).sort((a,b)=>a[1]-b[1]).slice(0,4)}
+ function nearest(p){const a=ns.map((q,i)=>[i,meters(p,{lon:q[0],lat:q[1]})]).filter(([i,d])=>d<=80&&adj[i].length).sort((a,b)=>a[1]-b[1]);return a.filter(x=>x[1]<=a[0][1]+12).slice(0,4)}
  const a=nearest(start),b=nearest(dest);if(!a.length||!b.length)return null;
  const targets=new Map(b),best=new Float64Array(n).fill(Infinity),prev=new Int32Array(n).fill(-1),heap=[];
  function push(v){heap.push(v);let i=heap.length-1;while(i){const p=(i-1)>>1;if(heap[p][1]<=v[1])break;heap[i]=heap[p];i=p}heap[i]=v}
@@ -92,7 +92,7 @@ function showResult(r,start,dest){last={...r,start,dest};renderSafe(r.coords);$(
 async function plan(){
  const e=selectedPlace||entry($('worldscope-destination')?.value);
  if(!e){status('Choose a destination first.',true);return}
- syncTo(e);if(!routeDestination||routeDestination.name!==e.name){status('Finding '+e.name+'; your destination is already selected. Use Retry location if needed.',true);return}
+ syncTo(e);if(!routeDestination||routeDestination.name!==e.name||routeDestination.park!==e.park){status('Finding '+e.name+'; your destination is already selected. Use Retry location if needed.',true);return}
  clearTimeout(autoTimer);controller?.abort();const ticket=++revision;const dest={...routeDestination};nativeClear(false);last=null;routePending=null;
  $('routebutton').disabled=true;status('Planning to '+dest.name+'…');
  try{
@@ -118,8 +118,8 @@ window.findEntry=id=>select(id,{open:false,auto:false});
 window.worldscopePickDestination=id=>select(id,{open:true,auto:true});
 window.setRouteDestination=function(e,lon,lat,source){nativeSet(e,lon,lat,source);if(e.id!=null){syncTo(e);if(lookup){} }else syncTo(e)};
 window.planRoute=plan;
-window.routeStartChanged=function(){cancel();nativeStart();writeStart();refreshSelection();$('routebutton').disabled=false;if(selectedPlace&&routeDestination){if(travelMode()==='gps')void plan();else schedule()}};
-window.clearRoute=function(full){cancel();nativeClear(full);$('routebutton').disabled=false;refreshSelection()};
+window.routeStartChanged=function(){const resolving=!!lookup;cancel();nativeStart();writeStart();refreshSelection();$('routebutton').disabled=false;if(resolving&&selectedId){void select(selectedId,{open:true,auto:true});return}if(selectedPlace&&routeDestination){if(travelMode()==='gps')void plan();else schedule()}};
+window.clearRoute=function(full){if(settingDestination){nativeClear(full);return}cancel();nativeClear(full);$('routebutton').disabled=false;refreshSelection()};
 function ready(){
  const panel=$('routepanel');if(!panel||$('ws35-to'))return;
  const dest=$('routedestination');const box=document.createElement('div');box.className='ws35-selected';box.innerHTML='<small>DESTINATION</small><strong id="ws35-to">Choose a place</strong><small id="ws35-location">Tap Directions on any directory card.</small><div class="toolbar"><button class="tiny" type="button" id="ws35-retry">Retry location</button><a class="tiny" id="ws35-fallback" target="_blank" rel="noopener noreferrer">Named map search ↗</a></div>';
