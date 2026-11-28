@@ -2,7 +2,7 @@ name: Stage Worldscope test site
 on:
   push:
     branches: [development]
-    paths: ['.github/workflows/worldscope-stage-preview.yml', 'tools/digital-twin/import_earth.py', 'tests/worldscope-v30.test.cjs', 'worldscope-v23-models.js', 'worldscope-v30-magic.js', 'tools/digital-twin/viewer/index.html']
+    paths: ['.github/workflows/worldscope-stage-preview.yml']
   workflow_dispatch:
 permissions:
   contents: write

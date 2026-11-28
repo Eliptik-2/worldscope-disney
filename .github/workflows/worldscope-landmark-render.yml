@@ -1,8 +1,5 @@
 name: Worldscope landmark render checks
 on:
-  push:
-    branches: [development]
-    paths: ['.github/workflows/worldscope-landmark-render.yml']
   workflow_dispatch:
 permissions:
   contents: read
