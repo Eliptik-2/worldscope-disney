@@ -47,11 +47,17 @@ def audit(geoms,ranges):
    if abs(hi-hi2)<.08:roof+=1
  return {'volumePairs':volume,'coplanarRoofPairs':roof}
 def clean(d,models):
- v=np.frombuffer(base64.b64decode(d['vertices']),dtype='<f4').reshape(-1,6);rows=[]
+ v=np.frombuffer(base64.b64decode(d['vertices']),dtype='<f4').reshape(-1,6);rows=[];overrides=[]
+ earth=any(m['id']=='earth' for m in models)
+ skip={'08c08bed-6d9d-418a-9484-e22c7b5a8614','8ca660c2-a136-4cc4-a211-eb4eb967474e','4e9fd984-4c07-4e28-bfac-fa208332ed88'} if earth else set()
+ caps={'3246a0b2-a156-4a6e-82e5-daca3dbe2da8':6.0,'0218b937-c46b-4818-ba52-978a8ca67962':6.0,'49d483fb-c099-42a3-9e65-893a7b8bfe21':9.0} if earth else {}
  for f in d['features']:
   a=v[f['start']:f['start']+f['count']];g=footprint(a)
   if g.is_empty:continue
   lo,hi=map(float,(a[:,2].min(),a[:,2].max()))
+  if f['id'] in skip:overrides.append({'id':f['id'],'name':f.get('name'),'action':'omit duplicate Spaceship Earth mass','originalHeight':f.get('height')});continue
+  if f['id'] in caps and hi>caps[f['id']]:
+   original=hi;hi=caps[f['id']];lo=min(lo,hi-.1);f={**f,'height':hi,'visualHeightOverride':True};overrides.append({'id':f['id'],'name':f.get('name'),'action':'illustrative height cap; source height not verified','originalHeight':original,'renderHeight':hi})
   if f.get('mode')=='source-gable':raise ValueError('Gabled source requires dedicated roof clipping; refusing to flatten')
   rows.append((f,g,lo,hi,col(a,True),col(a,False)))
  before=audit([r[1] for r in rows],[(r[2],r[3]) for r in rows])
@@ -63,7 +69,7 @@ def clean(d,models):
   collisions=[n['name'] for n,g in accepted if hull.intersection(g).area>.25]
   if collisions:rejected.append({'name':m['name'],'conflictsWith':collisions});continue
   accepted.append((m,hull))
- mask=unary_union([g for _,g in accepted]).buffer(.08) if accepted else GeometryCollection()
+ mask=unary_union([g.buffer(2.5 if m['id']=='earth' else .15) for m,g in accepted]) if accepted else GeometryCollection()
  # Partition roof footprints in descending top height. This eliminates shared coplanar roof areas and overlapping solid masses.
  rows.sort(key=lambda r:(-r[3],-int(bool(r[0].get('name'))),-r[1].area,r[0]['id']))
  occupied=GeometryCollection();out=[];verts=[];counts={};geoms=[];ranges=[];masked=clipped=removed=0
@@ -82,7 +88,7 @@ def clean(d,models):
  after=audit(geoms,ranges)
  assert after=={'volumePairs':0,'coplanarRoofPairs':0},after
  assert all(g.intersection(mask).area<.01 for g in geoms)
- report={'before':before,'after':after,'maskedFeatures':masked,'clippedFeatures':clipped,'removedFeatures':removed,'acceptedModels':len(accepted),'rejectedModels':rejected}
+ report={'before':before,'after':after,'maskedFeatures':masked,'clippedFeatures':clipped,'removedFeatures':removed,'acceptedModels':len(accepted),'rejectedModels':rejected,'landmarkOverrides':overrides}
  result={**d,'features':out,'counts':counts,'vertexCount':len(verts)//6,'vertices':base64.b64encode(np.asarray(verts,dtype='<f4').tobytes()).decode(),'collisionCleaned':True,'allowedModels':[m['id'] for m,g in accepted],'audit':report}
  return result
 def main():
