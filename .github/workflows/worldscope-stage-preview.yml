@@ -1,4 +1,4 @@
-name: Verify Worldscope v3.5.1 navigation patch
+name: Verify Worldscope v3.5.1 connected walkway routing
 on:
   push:
     branches: [development]
