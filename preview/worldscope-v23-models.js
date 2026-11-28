@@ -162,14 +162,10 @@ function builder(){
  }
  switch(({space:'mountain',tron:'canopy',pandora:'rocks'})[type]||type){
   case 'sphere':{
-   geosphere(0,0,28.7,25.15);
-   cone(0,0,0,25,25,1.3,color.ivory,48);
-   ring(0,0,28.7,25.19,color.silver,60,.23);
-   for(let k=0;k<6;k++){
-    const a=k*Math.PI/3;
-    cone(16*Math.cos(a),16*Math.sin(a),1.5,1.45,1.1,13,color.silver,12);
-    rod(17*Math.cos(a),17*Math.sin(a),12,19*Math.cos(a),19*Math.sin(a),19,.65,color.dark,8);
-   }
+   if(window.WorldscopeEarthAsset?.length>0){const a=window.WorldscopeEarthAsset;for(let i=0;i<a.length;i+=12){const n=a.slice(i,i+3),col=[.82,.86,.90];triangle(...[3,6,9].map(k=>add(a[i+k]*25.15,a[i+k+1]*25.15,28.7+a[i+k+2]*25.15,n,col)))}}else geosphere(0,0,28.7,25.15);
+   cone(0,0,0,25,25,.5,[.72,.74,.77],64);
+   for(let k=0;k<3;k++){const a=k*2*Math.PI/3;const x=18*Math.cos(a),y=18*Math.sin(a);rod(x,y,.5,x*.78,y*.78,17,1.65,color.silver,24);rod(x*.88-2*Math.sin(a),y*.88+2*Math.cos(a),.5,x*.73,y*.73,16,1.05,color.silver,18);}
+   cube(0,-7,0,12,19,3.2,[.60,.64,.70]);cube(0,-16,2.8,14,5,1.0,color.silver);
    break;
   }
   case 'streetwest':case 'streeteast':{storefront(type==='streetwest'?'west':'east');break;}
