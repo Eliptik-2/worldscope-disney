@@ -1,7 +1,7 @@
 /* v3.5: one canonical TO selection, preserved FROM, cancellable route calculation. */
 (function(){'use strict';
 const $=id=>document.getElementById(id),entry=id=>items.find(e=>String(e.id)===String(id)),located=e=>!!e&&validCoords(e)&&e.navigationKind!=='area';
-let selectedId='',selectedPlace=null,revision=0,lookup=null,controller=null,autoTimer=null,graphPromise=null,last=null,routePending=null,rendering=false,settingDestination=false;
+let selectedId='',selectedPlace=null,revision=0,lookup=null,controller=null,autoTimer=null,graphPromise=null,last=null,routePending=null,rendering=false,settingDestination=false,providerCooldown=false;
 const nativeFind=window.findEntry,nativeClear=window.clearRoute,nativeSet=window.setRouteDestination,nativeRender=window.renderRouteLine,nativeStart=window.routeStartChanged;
 const travelMode=()=>$('routestart')?.value||'boardwalk';
 const storageKey=(location.pathname.includes('/preview/')?'worldscope-preview-':'worldscope-')+'navigation-start-v35';
@@ -54,26 +54,11 @@ async function select(id,{open=true,auto=true}={}){
 }
 function meters(a,b){return haversine(a,b)}
 function pathMeters(coords){let n=0;for(let i=1;i<coords.length;i++)n+=meters({lon:coords[i-1][0],lat:coords[i-1][1]},{lon:coords[i][0],lat:coords[i][1]});return n}
-function graphRoute(g,start,dest){
- if(!g?.nodes?.length||!g.edges?.length)return null;
- const ns=g.nodes,n=ns.length,adj=Array.from({length:n},()=>[]);
- for(const [a,b] of g.edges){if(!ns[a]||!ns[b])continue;const w=meters({lon:ns[a][0],lat:ns[a][1]},{lon:ns[b][0],lat:ns[b][1]});if(w>0&&w<400){adj[a].push([b,w]);adj[b].push([a,w])}}
- function nearest(p){const a=ns.map((q,i)=>[i,meters(p,{lon:q[0],lat:q[1]})]).filter(([i,d])=>d<=80&&adj[i].length).sort((a,b)=>a[1]-b[1]);return a.filter(x=>x[1]<=a[0][1]+12).slice(0,4)}
- const a=nearest(start),b=nearest(dest);if(!a.length||!b.length)return null;
- const targets=new Map(b),best=new Float64Array(n).fill(Infinity),prev=new Int32Array(n).fill(-1),heap=[];
- function push(v){heap.push(v);let i=heap.length-1;while(i){const p=(i-1)>>1;if(heap[p][1]<=v[1])break;heap[i]=heap[p];i=p}heap[i]=v}
- function pop(){const top=heap[0],v=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let k=i*2+1;if(k+1<heap.length&&heap[k+1][1]<heap[k][1])k++;if(heap[k][1]>=v[1])break;heap[i]=heap[k];i=k}heap[i]=v}return top}
- for(const [i,d] of a){best[i]=d;push([i,d])}let end=-1,score=Infinity;
- while(heap.length){const [i,c]=pop();if(c!==best[i]||c>=score)continue;if(targets.has(i)&&c+targets.get(i)<score){end=i;score=c+targets.get(i)}for(const [j,w] of adj[i])if(c+w<best[j]){best[j]=c+w;prev[j]=i;push([j,c+w])}}
- if(end<0)return null;const coords=[];for(let i=end;i>=0;i=prev[i])coords.push(ns[i]);coords.reverse();
- const len=pathMeters(coords),direct=meters(start,dest);
- if(coords.length<2||len>Math.max(650,direct*2.8)||len<Math.max(0,direct-230)||len>15000)return null;
- return {coords,meters:len,minutes:Math.max(1,Math.ceil(len/75)),steps:[],source:'OSM offline pedestrian graph',snapStart:meters(start,{lon:coords[0][0],lat:coords[0][1]}),snapEnd:meters(dest,{lon:coords.at(-1)[0],lat:coords.at(-1)[1]})}
-}
+function graphRoute(g,start,dest){return window.WorldscopeWalk351?.route(g,start,dest)||null}
 async function loadGraph(){if(!graphPromise)graphPromise=fetch('walk-graph.json?v=35').then(r=>r.ok?r.json():null).catch(()=>null);return graphPromise}
 async function online(start,dest,signal){
  const req={locations:[{lat:start.lat,lon:start.lon},{lat:dest.lat,lon:dest.lon}],costing:'pedestrian',units:'kilometers',language:'en-US'};
- const res=await fetch('https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(req)),{signal});if(!res.ok)throw Error('Walking service HTTP '+res.status);
+ const res=await fetch('https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(req)),{signal,headers:{'X-Client-Id':'eliptik-2.github.io/worldscope-disney'}});if(!res.ok)throw Error('Walking service HTTP '+res.status);
  const r=window.WorldscopeV24.validRoute(await res.json(),start,dest);if(!r)return null;
  r.source='Valhalla / OpenStreetMap';r.snapStart=meters(start,{lon:r.coords[0][0],lat:r.coords[0][1]});r.snapEnd=meters(dest,{lon:r.coords.at(-1)[0],lat:r.coords.at(-1)[1]});
  if(r.snapStart>120||r.snapEnd>120)return null;return r
@@ -83,7 +68,7 @@ function renderSafe(coords){
  if(!map.isStyleLoaded?.()){map.once('idle',()=>{if(routePending===coords)renderSafe(coords)});return}
  if(rendering)return;rendering=true;try{nativeRender(coords);window.WorldscopeV24?.keepRoutesOnTop()}finally{rendering=false}
 }
-function showResult(r,start,dest){last={...r,start,dest};renderSafe(r.coords);$('buslivebox').style.display='none';$('routesummary').textContent=r.minutes+' min estimated walk · '+(r.meters/1609.344).toFixed(2)+' miles';
+function showResult(r,start,dest){last={...r,start,dest};if(r.nearby){$('routesummary').textContent='Nearby venues · shared mapped walkway';status('Both venues approach the same mapped walkway. Follow local signs; exact indoor entrances are not verified.');return}renderSafe(r.coords);$('buslivebox').style.display='none';$('routesummary').textContent=r.minutes+' min estimated walk · '+(r.meters/1609.344).toFixed(2)+' miles';
  $('routesteps').replaceChildren();for(const s of r.steps||[]){const li=document.createElement('li');li.textContent=s.instruction||'Continue along the mapped path';$('routesteps').append(li)}
  if(!r.steps?.length){const li=document.createElement('li');li.textContent='Follow the highlighted connected pedestrian path. Follow park signs at the ends.';$('routesteps').append(li)}
  status(r.source+' · path endpoints may be '+Math.round(r.snapStart||0)+' m / '+Math.round(r.snapEnd||0)+' m from the selected features. Verify guest entrances and closures.');
@@ -92,21 +77,19 @@ function showResult(r,start,dest){last={...r,start,dest};renderSafe(r.coords);$(
 async function plan(){
  const e=selectedPlace||entry($('worldscope-destination')?.value);
  if(!e){status('Choose a destination first.',true);return}
- syncTo(e);if(!routeDestination||routeDestination.name!==e.name||routeDestination.park!==e.park){status('Finding '+e.name+'; your destination is already selected. Use Retry location if needed.',true);return}
+ syncTo(e);if(!routeDestination||routeDestination.name!==e.name||routeDestination.park!==e.park){if(located(e)){settingDestination=true;try{nativeSet(e,e.lon,e.lat,e.geo_precision||'Mapped feature')}finally{settingDestination=false}}else{status('Finding '+e.name+'; your destination is already selected. Use Retry location if needed.',true);return}}
  clearTimeout(autoTimer);controller?.abort();const ticket=++revision;const dest={...routeDestination};nativeClear(false);last=null;routePending=null;
  $('routebutton').disabled=true;status('Planning to '+dest.name+'…');
  try{
   let start=await getRouteOrigin();if(ticket!==revision)return;
   if(!withinResort(start.lon,start.lat)){status('Starting point is outside Walt Disney World. Change FROM to BoardWalk, a park place or a picked point.',true);return}
-  if(meters(start,dest)<20){status('Start and destination are already close. Follow signs to the venue.');return}
+  if(meters(start,dest)<20){last={start,dest,nearby:true,source:'Nearby mapped features'};status('Start and destination are already close. Follow signs to the venue.');$('routesummary').textContent='Nearby venues';return}
   // Narrow park classification avoids overlapping study windows.
   const a=start.park||classifyPark(start),b=dest.park;
   if(a==='BoardWalk'&&b!=='BoardWalk'){const t=transitPlan(start,dest);if(t){showTransitPlan(start,dest,t);last={start,dest,source:'Disney transport planning',mode:t.mode};return}}
   if(a&&b&&a!==b){showTransferNeeded(start,dest);last={start,dest,source:'Disney transfer guidance',mode:'transfer'};return}
   const c=new AbortController();controller=c;const timer=setTimeout(()=>c.abort(),11000);
-  let r=null;try{r=await online(start,dest,c.signal)}catch{}finally{clearTimeout(timer)}
-  if(ticket!==revision)return;
-  if(!r){const g=await loadGraph();if(ticket!==revision)return;r=graphRoute(g,start,dest)}
+  let r=null;try{const g=await loadGraph();if(ticket!==revision)return;r=graphRoute(g,start,dest);if(!r&&!providerCooldown){try{r=await online(start,dest,c.signal)}catch{providerCooldown=true;setTimeout(()=>{providerCooldown=false},300000)}}}finally{clearTimeout(timer)}
   if(ticket!==revision)return;
   if(r)showResult(r,start,dest);
   else{status('No connected guest walking path was found between these points. TO and FROM are preserved. Open Disney directions or choose a nearby mapped start; no line through buildings is drawn.',true);$('routesummary').textContent='Walking route unavailable';updateExternalLinks()}
@@ -134,5 +117,5 @@ function ready(){
  $('routefeedback').textContent='Select a destination once. Your starting point stays selected; changing FROM recalculates automatically.';
 }
 document.addEventListener('DOMContentLoaded',ready,{once:true});window.addEventListener('worldscope-ready',()=>{ready();refreshSelection();try{const saved=localStorage.getItem(storageKey);if(saved&&[...$('routestart').options].some(o=>o.value===saved))$('routestart').value=saved}catch{}});
-window.WorldscopeNavigation35={select,plan,graphRoute,get state(){return{selectedId,selectedName:selectedPlace?.name||null,from:travelMode(),hasLocation:!!routeDestination,last,revision}}};
+window.WorldscopeNavigation35={select,plan,graphRoute,routeLocal:async(a,b)=>graphRoute(await loadGraph(),a,b),get state(){return{selectedId,selectedName:selectedPlace?.name||null,from:travelMode(),hasLocation:!!routeDestination,last,revision}}};
 })();

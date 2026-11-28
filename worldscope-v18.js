@@ -132,13 +132,14 @@ function schematicCurve(a,b){
 }
 async function valhallaGeometry(a,b,costing,signal){
  if(!inWorld(a.lon,a.lat)||!inWorld(b.lon,b.lat))throw Error('Missing valid endpoint');
+ if(costing==='pedestrian'&&window.WorldscopeNavigation35?.routeLocal){const local=await window.WorldscopeNavigation35.routeLocal(a,b);if(local?.coords?.length>=2)return local.coords}
  const request={locations:[{lat:a.lat,lon:a.lon},{lat:b.lat,lon:b.lon}],costing,units:'kilometers',language:'en-US'};
  const timer=new AbortController();
  const abort=()=>timer.abort();signal?.addEventListener('abort',abort,{once:true});
  const timeout=setTimeout(()=>timer.abort(),9500);
  try{
   const url='https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(request));
-  const response=await fetch(url,{signal:timer.signal});
+  const response=await fetch(url,{signal:timer.signal,headers:{'X-Client-Id':'eliptik-2.github.io/worldscope-disney'}});
   if(!response.ok)throw Error('Routing HTTP '+response.status);
   const json=await response.json();
   const shape=json?.trip?.legs?.[0]?.shape;
