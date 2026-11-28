@@ -1,0 +1,5 @@
+# Worldscope v3.1 — park map experiment
+Preview only. Live v3.0 design untouched.
+The primary map now defaults to 2026 Orange County Property Appraiser aerial photography, requested dynamically through the public ImageServer in Web Mercator, with USGS imagery below it as fallback. Source credits retained. No bulk imagery copying. Actual 2026 coverage and browser availability depend on the provider. Tilted aerial is not photogrammetry; models and extruded buildings are optional.
+The park atlas is full-color, with mapped water, paths and building outlines. Six park focus bounds, cleaner label styling and map controls. Route geometry retained because map style is never replaced. Previously validated six-region research scenes are copied from current live assets, not regenerated.
+Sources: https://vgispublic.ocpafl.org/image/rest/services/Aerials/Aerials2026/ImageServer and https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer. No claim of current attraction status or building-level 3D replicas.

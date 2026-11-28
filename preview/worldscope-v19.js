@@ -4,21 +4,21 @@
 (function(){
 'use strict';
 const byId=id=>document.getElementById(id);
-const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const COUNTY='https://vgispublic.ocpafl.org/image/rest/services/Aerials/Aerials2026/ImageServer/exportImage?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&interpolation=RSP_BilinearInterpolation&f=image';
 const USGS='https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}';
 let attachedMap=null,sceneMode='hd',lastMode='hd',created=false,initial3dAdjusted=false;
 const ids={hd:'worldscope-v19-hd',satellite:'worldscope-v19-usgs'};
-const attr={hd:'Aerial imagery © Esri, Maxar and imagery contributors; capture dates vary',satellite:'Aerial imagery © USGS / The National Map'};
-const modes=[['hd','✦ Aerial + Labels'],['color','◈ Color Atlas'],['satellite','◉ USGS']];
+const attr={hd:'2026 aerial imagery: Orange County Property Appraiser · USGS fallback',satellite:'Aerial imagery © USGS / The National Map'};
+const modes=[['hd','✦ Park aerial'],['color','◈ Color Atlas'],['satellite','◉ USGS']];
 function allStyleLayers(){try{return map?.getStyle()?.layers||[]}catch{return []}}
 function firstSymbol(){return allStyleLayers().find(l=>l.type==='symbol')?.id}
 function mapReady(){return typeof map!=='undefined'&&map&&map.isStyleLoaded?.()}
 function ensureRaster(){
  if(!mapReady())return false;
  try{
-  for(const mode of ['hd','satellite']){
+  for(const mode of ['satellite','hd']){
    const id=ids[mode];
-   if(!map.getSource(id))map.addSource(id,{type:'raster',tiles:[mode==='hd'?ESRI:USGS],tileSize:256,maxzoom:mode==='hd'?19:16,attribution:attr[mode]});
+   if(!map.getSource(id))map.addSource(id,{type:'raster',tiles:[mode==='hd'?COUNTY:USGS],tileSize:mode==='hd'?512:256,minzoom:mode==='hd'?13:0,maxzoom:mode==='hd'?20:16,...(mode==='hd'?{bounds:[-81.65,28.33,-81.49,28.45]}:{}),attribution:attr[mode]});
    if(!map.getLayer(id)){
     const conf={id,type:'raster',source:id,paint:{'raster-opacity':1,'raster-fade-duration':160},layout:{visibility:'none'}};
     const before=firstSymbol();
@@ -49,7 +49,7 @@ function applyLayers(){
  if(!ensureRaster())return false;
  ['hd','satellite'].forEach(mode=>{
   const id=ids[mode];
-  try{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',sceneMode===mode?'visible':'none')}catch(e){console.warn('Imagery mode update',e)}
+  try{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',(sceneMode===mode||(mode==='satellite'&&sceneMode==='hd'))?'visible':'none')}catch(e){console.warn('Imagery mode update',e)}
  });
  if(window.enableBuildings)try{window.enableBuildings()}catch(e){}
  const label=firstSymbol();
@@ -99,7 +99,7 @@ function attachMap(){
  if(mapReady())applyLayers();
 }
 const oldInit=window.initMap;
-if(typeof oldInit==='function')window.initMap=function(){oldInit();attachMap();if(typeof map!=='undefined'&&map){try{map.easeTo({pitch:0,bearing:0,duration:0})}catch{}}};
+if(typeof oldInit==='function')window.initMap=function(){oldInit();attachMap();if(typeof map!=='undefined'&&map&&!map.__ws31CameraInitialized){map.__ws31CameraInitialized=true;try{map.easeTo({pitch:0,bearing:0,duration:0})}catch{}}};
 window.setMapMode=changeMode;
 const oldToggle=window.worldscopeToggleBuildings;
 if(typeof oldToggle==='function')window.worldscopeToggleBuildings=function(){
