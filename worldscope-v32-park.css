@@ -21,3 +21,37 @@ body.worldscope-immersive #ws27-options{top:calc(env(safe-area-inset-top,0px) + 
 #map .mapwrap{background:#dce9c7;min-height:460px}#ws32-scene-status{display:block;color:#d6deed;font-size:10px;padding:7px;line-height:1.45}#map .mode-credit{display:none!important}@media(max-width:650px){#map .mapwrap{min-height:390px}}
 
 #ws34-live{position:absolute;left:9px;bottom:54px;max-width:calc(100% - 94px);z-index:9;background:#172339ed;color:#ffedc4;font:600 11px/1.35 system-ui;padding:6px 10px;border-radius:7px;pointer-events:none}body.worldscope-immersive #ws34-live{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}#buildingtoggle{display:none!important}
+
+/* Accessible Worldscope map popups — applies to directory pins and journey stops. */
+.maplibregl-popup .maplibregl-popup-content {
+  background: #17243b !important;
+  color: #f2f5fc !important;
+  border: 1px solid #8393b0;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #09132199;
+  padding: 15px 36px 13px 14px;
+  font: 14px/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  min-width: 125px;
+}
+.maplibregl-popup .maplibregl-popup-content b,
+.maplibregl-popup .maplibregl-popup-content strong { color: #ffe4ad !important; font-weight: 700; }
+.maplibregl-popup .maplibregl-popup-content p,
+.maplibregl-popup .maplibregl-popup-content small { color: #d9e4f4 !important; font-size: 12px; line-height: 1.5; }
+.maplibregl-popup .maplibregl-popup-content p { margin: 6px 0 0; }
+.maplibregl-popup .maplibregl-popup-content a { color: #9bdfff !important; text-decoration: underline; }
+.maplibregl-popup .maplibregl-popup-close-button {
+  color: #f2f5fc !important; background: transparent !important;
+  font: 24px/1 system-ui, sans-serif; width: 34px; height: 34px;
+  border-radius: 0 12px 0 10px;
+}
+.maplibregl-popup .maplibregl-popup-close-button:hover,
+.maplibregl-popup .maplibregl-popup-close-button:focus-visible { background: #334662 !important; }
+.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: #17243b !important; }
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: #17243b !important; }
+.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: #17243b !important; }
+.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: #17243b !important; }
